@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QC Report - NGS-<%= ngsId %></title>
+    <style>
+        :root {
+            --brand-orange: #E06D1B;
+            --brand-navy: #1B365D;
+            --brand-blue: #2B579A;
+            --border-blue: #2B579A;
+            --text-dark: #1F2937;
+            --text-muted: #64748B;
+            --fail-red: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Calibri', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: #F1F5F9;
+            margin: 0;
+            padding: 24px 0;
+            line-height: 1.5;
+            font-size: 11pt;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 24px auto;
+            padding: 14mm 18mm 14mm 18mm;
+            background: #FFFFFF;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Top-left orange vertical brand accent matching reference PDFs */
+        .left-orange-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 108px;
+            background-color: var(--brand-orange);
+        }
+
+        /* Header Layout */
+        .header-container {
+            width: 100%;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .header-logo {
+            max-height: 38px;
+            max-width: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .header-address {
+            text-align: center;
+            font-size: 8.5pt;
+            color: #2D3748;
+            line-height: 1.4;
+            border-bottom: 1.5px solid #CBD5E1;
+            padding-bottom: 6px;
+        }
+
+        .header-address strong {
+            color: #111111;
+        }
+
+        /* Titles */
+        .report-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            color: var(--brand-navy);
+            text-decoration: underline;
+            margin: 14px 0 10px 0;
+            text-underline-offset: 4px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 13.5pt;
+            font-weight: bold;
+            color: var(--brand-navy);
+            text-decoration: underline;
+            margin: 14px 0 10px 0;
+            text-underline-offset: 3px;
+        }
+
+        .section-heading-left {
+            font-size: 12pt;
+            font-weight: bold;
+            color: var(--brand-navy);
+            margin: 12px 0 5px 0;
+        }
+
+        /* Tables */
+        table.qc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid var(--border-blue);
+            font-size: 10.5pt;
+            margin: 6px 0 12px 0;
+        }
+
+        table.qc-table th {
+            background-color: var(--brand-navy);
+            color: #FFFFFF;
+            padding: 7px 10px;
+            text-align: left;
+            font-weight: 700;
+            border: 1.5px solid var(--border-blue);
+        }
+
+        table.qc-table th.center {
+            text-align: center;
+        }
+
+        table.qc-table td {
+            border: 1.5px solid var(--border-blue);
+            padding: 6px 10px;
+            color: #111111;
+            vertical-align: middle;
+        }
+
+        table.qc-table td.center {
+            text-align: center;
+        }
+
+        table.qc-table td.bold {
+            font-weight: bold;
+        }
+
+        table.qc-table td.fail-row,
+        table.qc-table tr.fail-row td {
+            color: var(--fail-red) !important;
+            font-weight: bold;
+        }
+
+        /* Callout Boxes (QC Methods) */
+        .qc-box {
+            border: 1.5px solid var(--border-blue);
+            padding: 10px 16px;
+            margin-bottom: 12px;
+            background: #FFFFFF;
+            font-size: 11pt;
+            line-height: 1.55;
+        }
+
+        .qc-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .qc-box ul li {
+            margin: 4px 0;
+            color: #1F2937;
+        }
+
+        .qc-box .note-text {
+            text-align: center;
+            font-weight: 600;
+            color: #1F2937;
+            font-size: 11pt;
+            padding: 2px 0;
+        }
+
+        .qc-box .note-text.fail {
+            color: var(--fail-red);
+            font-weight: bold;
+        }
+
+        /* Red exception text */
+        .highlight-fail {
+            color: var(--fail-red);
+            font-weight: bold;
+        }
+
+        /* Gel and Lanes Container */
+        .gel-results-container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin: 10px 0 14px 0;
+        }
+
+        .gel-image-col {
+            flex: 0 0 46%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gel-image-col img {
+            max-height: 250px;
+            max-width: 100%;
+            border: 1px solid #CBD5E1;
+            object-fit: contain;
+            background: #000000;
+        }
+
+        .gel-caption {
+            font-size: 10.5pt;
+            text-align: center;
+            margin-top: 8px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        .gel-lane-col {
+            flex: 1;
+        }
+
+        /* General Note */
+        .general-note {
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #1F2937;
+            margin-top: 16px;
+        }
+
+        .end-report-banner {
+            text-align: center;
+            font-weight: bold;
+            font-size: 11.5pt;
+            color: #333333;
+            margin: 20px 0 12px 0;
+            letter-spacing: 1.5px;
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: auto;
+            border-top: 1px solid #CBD5E1;
+            padding-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10.5pt;
+        }
+
+        .footer-confidential {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            color: var(--brand-navy);
+        }
+
+        .footer-page-num {
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        /* Floating action button for web browser */
+        .fab-actions {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .fab-btn {
+            padding: 10px 18px;
+            border-radius: 30px;
+            background: var(--brand-navy);
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fab-btn:hover {
+            background: var(--brand-orange);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body {
+                background: transparent;
+                padding: 0;
+            }
+            .page {
+                width: 100% !important;
+                min-height: 100vh !important;
+                margin: 0 !important;
+                padding: 14mm 18mm 14mm 18mm !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+            }
+            .page:last-child {
+                page-break-after: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Actions for interactive browser preview -->
+    <div class="fab-actions no-print">
+        <button class="fab-btn" onclick="window.print()">
+            🖨️ Print / Save as PDF
+        </button>
+    </div>
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <div class="page">
+        <div class="left-orange-bar"></div>
+
+        <!-- Header -->
+        <div class="header-container">
+            <div class="header-top">
+                <img src="<%= logo_path %>" alt="Unigenome Logo" class="header-logo">
+            </div>
+            <div class="header-address">
+                <strong>Lab Facility:</strong> 2A,3A,3B PASL -House, Beside Sahjanand college, Opposite Kamdenu Complex, Panjarapole, Ambawadi, Ahmedabad-380015,Gujarat<br>
+                Ph: +91-79-49006800 | WhatsApp: 6356005900 | Email: info@unigenome.in | Website: www.unigenome.in
+            </div>
+        </div>
+
+        <!-- Page 1 Title -->
+        <div class="report-title">QC Report</div>
+
+        <!-- Section 1: Project General Information -->
+        <div class="section-title">Project General Information</div>
+        <table class="qc-table">
+            <tr>
+                <th style="width: 16%;">NGS ID</th>
+                <td style="width: 20%; font-weight: bold; color: var(--brand-navy);"><%= ngsId %></td>
+                <th style="width: 18%;">Report Date</th>
+                <td style="width: 22%; font-weight: bold; color: var(--brand-navy);"><%= reportDate %></td>
+                <th style="width: 24%; text-align: center;">Total no. of samples</th>
+            </tr>
+            <tr>
+                <td class="bold">PI Name</td>
+                <td><%= pi.fullName %></td>
+                <td class="bold">Samples Type</td>
+                <td><%= sampleType %></td>
+                <td class="center bold"><%= totalSamples %></td>
+            </tr>
+            <tr>
+                <td class="bold">Project Title</td>
+                <td colspan="4"><%= projectTitle %></td>
+            </tr>
+        </table>
+
+        <!-- Section 2: QC Methods -->
+        <div class="section-title" style="margin-top: 18px;">QC Methods</div>
+
+        <!-- Extraction Method Box -->
+        <div class="section-heading-left">Extraction method</div>
+        <div class="qc-box">
+            <ul>
+                <li><%= extractionMethodText %></li>
+            </ul>
+        </div>
+
+        <!-- Sample Quantitation Box -->
+        <div class="section-heading-left">Sample Quantitation and Sample Integrity performed method</div>
+        <div class="qc-box">
+            <ul>
+                <% quantBullets.forEach(function(bullet) { %>
+                    <li><%= bullet %></li>
+                <% }); %>
+            </ul>
+        </div>
+
+        <!-- Conclusion of QC Results Box -->
+        <div class="section-heading-left">Conclusion of QC Results</div>
+        <div class="qc-box">
+            <ul>
+                <% conclusionBullets.forEach(function(bullet) { %>
+                    <li><%- bullet %></li>
+                <% }); %>
+            </ul>
+        </div>
+
+        <!-- Note Box -->
+        <div class="section-heading-left">Note</div>
+        <div class="qc-box">
+            <div class="note-text <%= (noteText === 'RE-SAMPLE REQUIRED' || noteText.includes('Failed')) ? 'fail' : '' %>">
+                <%- noteText.replace(/\n/g, '<br>') %>
+            </div>
+        </div>
+
+        <!-- Page 1 Footer -->
+        <div class="page-footer">
+            <div></div>
+            <div class="footer-confidential">Confidential Restricted use only.</div>
+            <div class="footer-page-num">1 | P a g e</div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2 (QC RESULTS) ==================== -->
+    <div class="page">
+        <div class="left-orange-bar"></div>
+
+        <!-- Header -->
+        <div class="header-container">
+            <div class="header-top">
+                <img src="<%= logo_path %>" alt="Unigenome Logo" class="header-logo">
+            </div>
+            <div class="header-address">
+                <strong>Lab Facility:</strong> 2A,3A,3B PASL -House, Beside Sahjanand college, Opposite Kamdenu Complex, Panjarapole, Ambawadi, Ahmedabad-380015,Gujarat<br>
+                Ph: +91-79-49006800 | WhatsApp: 6356005900 | Email: info@unigenome.in | Website: www.unigenome.in
+            </div>
+        </div>
+
+        <!-- Page 2 Title -->
+        <div class="report-title">QC Result</div>
+
+        <!-- Agarose Gel Electrophoresis Result -->
+        <div class="section-heading-left">Agarose Gel Electrophoresis Result</div>
+        <div class="gel-results-container">
+            <div class="gel-image-col">
+                <% if (gelImage) { %>
+                    <img src="<%= gelImage %>" alt="Agarose Gel QC">
+                <% } else { %>
+                    <div style="height: 180px; width: 100%; border: 1px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #94A3B8;">
+                        [Gel Image Not Attached]
+                    </div>
+                <% } %>
+                <div class="gel-caption"><%= gelCaption %></div>
+            </div>
+
+            <div class="gel-lane-col">
+                <table class="qc-table" style="margin-top: 0;">
+                    <tr>
+                        <th style="width: 28%; text-align: center;">Lane id</th>
+                        <th>Sample name</th>
+                    </tr>
+                    <% if (gelLadder) { %>
+                    <tr>
+                        <td class="center bold">L</td>
+                        <td><%= gelLadder %></td>
+                    </tr>
+                    <% } %>
+                    <% samples.slice(0, 16).forEach(function(s) { %>
+                    <tr class="<%= s.verdict === 'FAIL' ? 'fail-row' : '' %>">
+                        <td class="center"><%= s.laneId %></td>
+                        <td><%= s.sampleId %></td>
+                    </tr>
+                    <% }); %>
+                </table>
+            </div>
+        </div>
+
+        <!-- QC Results Summary Table -->
+        <div class="section-title" style="margin-top: 14px;">QC Results Summary</div>
+        <table class="qc-table">
+            <thead>
+                <tr>
+                    <th class="center" style="width: 8%;">Sr no.</th>
+                    <th>Sample ID</th>
+                    <% if (hasPoolId) { %>
+                    <th>Pool ID</th>
+                    <% } %>
+                    <th class="center" style="width: 20%;">Concentration (ng/µl)</th>
+                    <th class="center" style="width: 14%;">Volume (µl )</th>
+                    <th class="center" style="width: 14%;">Yield (µg)</th>
+                    <% if (showRemarksColumn) { %>
+                    <th class="center" style="width: 16%;">Remarks</th>
+                    <% } %>
+                </tr>
+            </thead>
+            <tbody>
+                <% samples.slice(0, 16).forEach(function(s) { %>
+                <tr class="<%= s.verdict === 'FAIL' ? 'fail-row' : '' %>">
+                    <td class="center"><%= s.sn %></td>
+                    <td class="bold"><%= s.sampleId %></td>
+                    <% if (hasPoolId) { %>
+                    <td><%= s.poolId || '-' %></td>
+                    <% } %>
+                    <td class="center"><%= s.concentration !== null ? s.concentration : 'Too Low' %></td>
+                    <td class="center"><%= s.volume %></td>
+                    <td class="center"><%= s.yieldUg %></td>
+                    <% if (showRemarksColumn) { %>
+                    <td class="center <%= s.verdict === 'FAIL' ? 'highlight-fail' : '' %>"><%= s.remarks || s.verdict || 'QC PASS' %></td>
+                    <% } %>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <!-- General Note & End Banner -->
+        <div class="general-note">
+            <strong>General Note:</strong> “Please verify all sample IDs and inform us of any discrepancies before we proceed further. Any corrections or mismatches in the sample IDs may be addressed up to the QC stage. Once the samples have progressed beyond this stage, no changes will be accepted”
+        </div>
+
+        <div class="end-report-banner">
+            -------------------END OF REPORT-------------------
+        </div>
+
+        <!-- Page 2 Footer -->
+        <div class="page-footer">
+            <div></div>
+            <div class="footer-confidential">Confidential Restricted use only.</div>
+            <div class="footer-page-num"><%= totalPages > 2 ? '2' : '2' %> | P a g e</div>
+        </div>
+    </div>
+
+    <!-- ==================== OPTIONAL PAGE 3 (For Projects with > 16 Samples or NanoDrop) ==================== -->
+    <% if (samples.length > 16 || nanodropIncluded) { %>
+    <div class="page">
+        <div class="left-orange-bar"></div>
+
+        <!-- Header -->
+        <div class="header-container">
+            <div class="header-top">
+                <img src="<%= logo_path %>" alt="Unigenome Logo" class="header-logo">
+            </div>
+            <div class="header-address">
+                <strong>Lab Facility:</strong> 2A,3A,3B PASL -House, Beside Sahjanand college, Opposite Kamdenu Complex, Panjarapole, Ambawadi, Ahmedabad-380015,Gujarat<br>
+                Ph: +91-79-49006800 | WhatsApp: 6356005900 | Email: info@unigenome.in | Website: www.unigenome.in
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="report-title">QC Results (Continued)</div>
+
+        <% if (samples.length > 16) { %>
+        <div class="section-title">QC Results Summary (Continued)</div>
+        <table class="qc-table">
+            <thead>
+                <tr>
+                    <th class="center" style="width: 8%;">Sr no.</th>
+                    <th>Sample ID</th>
+                    <% if (hasPoolId) { %>
+                    <th>Pool ID</th>
+                    <% } %>
+                    <th class="center" style="width: 20%;">Concentration (ng/µl)</th>
+                    <th class="center" style="width: 14%;">Volume (µl )</th>
+                    <th class="center" style="width: 14%;">Yield (µg)</th>
+                    <% if (showRemarksColumn) { %>
+                    <th class="center" style="width: 16%;">Remarks</th>
+                    <% } %>
+                </tr>
+            </thead>
+            <tbody>
+                <% samples.slice(16).forEach(function(s) { %>
+                <tr class="<%= s.verdict === 'FAIL' ? 'fail-row' : '' %>">
+                    <td class="center"><%= s.sn %></td>
+                    <td class="bold"><%= s.sampleId %></td>
+                    <% if (hasPoolId) { %>
+                    <td><%= s.poolId || '-' %></td>
+                    <% } %>
+                    <td class="center"><%= s.concentration !== null ? s.concentration : 'Too Low' %></td>
+                    <td class="center"><%= s.volume %></td>
+                    <td class="center"><%= s.yieldUg %></td>
+                    <% if (showRemarksColumn) { %>
+                    <td class="center <%= s.verdict === 'FAIL' ? 'highlight-fail' : '' %>"><%= s.remarks || s.verdict || 'QC PASS' %></td>
+                    <% } %>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <% } %>
+
+        <% if (nanodropIncluded) { %>
+        <div class="section-title" style="margin-top: 18px;">NanoDrop Spectrophotometry Data</div>
+        <table class="qc-table">
+            <thead>
+                <tr>
+                    <th class="center" style="width: 10%;">Sr no.</th>
+                    <th>Sample ID</th>
+                    <th class="center" style="width: 25%;">NanoDrop Conc (ng/µl)</th>
+                    <th class="center" style="width: 20%;">A260 / A280</th>
+                    <th class="center" style="width: 20%;">A260 / A230</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% samples.forEach(function(s) { %>
+                <tr>
+                    <td class="center"><%= s.sn %></td>
+                    <td class="bold"><%= s.sampleId %></td>
+                    <td class="center"><%= s.nanodropConcentration !== undefined && s.nanodropConcentration !== null ? s.nanodropConcentration : '-' %></td>
+                    <td class="center"><%= s.nanodropA260_A280 || '1.8 - 2.0' %></td>
+                    <td class="center"><%= s.nanodropA260_A230 || '2.0 - 2.2' %></td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <% } %>
+
+        <div class="general-note">
+            <strong>General Note:</strong> “Please verify all sample IDs and inform us of any discrepancies before we proceed further. Any corrections or mismatches in the sample IDs may be addressed up to the QC stage. Once the samples have progressed beyond this stage, no changes will be accepted”
+        </div>
+
+        <div class="end-report-banner">
+            -------------------END OF REPORT-------------------
+        </div>
+
+        <!-- Page 3 Footer -->
+        <div class="page-footer">
+            <div></div>
+            <div class="footer-confidential">Confidential Restricted use only.</div>
+            <div class="footer-page-num">3 | P a g e</div>
+        </div>
+    </div>
+    <% } %>
+
+</body>
+</html>
+

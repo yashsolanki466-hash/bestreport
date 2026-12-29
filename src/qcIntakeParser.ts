@@ -99,10 +99,31 @@ export function parseQubitCsv(csvContent: string, defaultVolume: number = 50): Q
     }
   }
 
-  // If no header found, assume row 0 is header or direct data
+  // Helper to check if a cell looks like a numeric measurement or Qubit low/ND flag
+  const isConcLike = (val: string): boolean => {
+    const v = val.trim().toLowerCase();
+    if (!v) return false;
+    if (v === '-' || v === 'nd' || v.includes('low') || v.includes('out of range') || v.startsWith('<')) return true;
+    const cleaned = v.replace(/[^\d.-]/g, '');
+    return cleaned.length > 0 && !isNaN(parseFloat(cleaned));
+  };
+
+  // Check if row 0 is a non-standard header (e.g. "ID\tReading\tVol" with no numeric data in row 0,
+  // while row 1 does have numeric data). If row 0 already has numeric values, it is DATA, not a header.
+  let startRow = headerIndex + 1;
   if (headerIndex === -1) {
-    headerIndex = 0;
-    headers = parseLine(lines[0], delimiter);
+    const row0 = parseLine(lines[0], delimiter);
+    const row0HasNumeric = row0.slice(1).some(c => isConcLike(c));
+    const row1HasNumeric = lines.length > 1 && parseLine(lines[1], delimiter).slice(1).some(c => isConcLike(c));
+    if (!row0HasNumeric && row1HasNumeric) {
+      headerIndex = 0;
+      headers = row0;
+      startRow = 1;
+    } else {
+      // Headerless paste (e.g. direct Excel rows): do NOT skip row 0
+      headers = row0;
+      startRow = 0;
+    }
   }
 
   // Map column indices
@@ -112,20 +133,46 @@ export function parseQubitCsv(csvContent: string, defaultVolume: number = 50): Q
   let poolIdx = -1;
   let remarksIdx = -1;
 
-  headers.forEach((h, idx) => {
-    const col = h.toLowerCase();
-    if (sampleIdIdx === -1 && (col.includes('sample id') || col.includes('sample name') || col === 'sample' || col === 'name' || col === 'test name')) {
-      sampleIdIdx = idx;
-    } else if (concIdx === -1 && (col.includes('original') || col.includes('conc') || col.includes('qubit') || col.includes('ng/'))) {
-      concIdx = idx;
-    } else if (volIdx === -1 && (col.includes('vol') || col.includes('volume') || col.includes('µl') || col.includes('ul'))) {
-      volIdx = idx;
-    } else if (poolIdx === -1 && (col.includes('pool') || col.includes('group'))) {
-      poolIdx = idx;
-    } else if (remarksIdx === -1 && (col.includes('remark') || col.includes('status') || col.includes('verdict'))) {
-      remarksIdx = idx;
+  if (headerIndex !== -1) {
+    headers.forEach((h, idx) => {
+      const col = h.toLowerCase();
+      if (sampleIdIdx === -1 && (col.includes('sample id') || col.includes('sample name') || col === 'sample' || col === 'name' || col === 'test name')) {
+        sampleIdIdx = idx;
+      } else if (concIdx === -1 && (col.includes('original') || col.includes('conc') || col.includes('qubit') || col.includes('ng/'))) {
+        concIdx = idx;
+      } else if (volIdx === -1 && (col.includes('vol') || col.includes('volume') || col.includes('µl') || col.includes('ul'))) {
+        volIdx = idx;
+      } else if (poolIdx === -1 && (col.includes('pool') || col.includes('group'))) {
+        poolIdx = idx;
+      } else if (remarksIdx === -1 && (col.includes('remark') || col.includes('status') || col.includes('verdict'))) {
+        remarksIdx = idx;
+      }
+    });
+  } else {
+    // Headerless Excel paste layout detection:
+    // Case A: [S.N., Sample ID, Conc, Vol, (Yield), (Remarks)] -> col 0 is integer 1, col 1 is non-numeric ID, col 2 is conc
+    // Case B: [Sample ID, Conc, Vol, (Yield), (Remarks)] -> col 0 is Sample ID, col 1 is conc, col 2 is vol
+    const row0 = parseLine(lines[0], delimiter);
+    const col0IsSn = /^\d+$/.test(row0[0]?.trim() || '') && row0.length >= 3 && !/^\d+(\.\d+)?$/.test(row0[1]?.trim() || '') && isConcLike(row0[2] || '');
+    if (col0IsSn) {
+      sampleIdIdx = 1;
+      concIdx = 2;
+      volIdx = row0.length > 3 ? 3 : -1;
+    } else {
+      sampleIdIdx = 0;
+      concIdx = row0.length > 1 ? 1 : -1;
+      volIdx = row0.length > 2 ? 2 : -1;
     }
-  });
+    // Detect trailing remarks/verdict column (e.g. "QC PASS", "QC FAIL", "Degraded", "Partially Degraded")
+    const remarkStart = (volIdx >= 0 ? volIdx : concIdx) + 1;
+    for (let c = remarkStart; c < row0.length; c++) {
+      const cell = (row0[c] || '').trim().toLowerCase();
+      if (cell && (cell.includes('pass') || cell.includes('fail') || cell.includes('degrad') || cell.includes('partial') || cell.includes('qc') || !isConcLike(cell))) {
+        remarksIdx = c;
+        break;
+      }
+    }
+  }
 
   // Fallbacks if not uniquely identified
   if (sampleIdIdx === -1) sampleIdIdx = 0;
@@ -134,7 +181,7 @@ export function parseQubitCsv(csvContent: string, defaultVolume: number = 50): Q
 
   // Parse data rows
   let snCounter = 1;
-  for (let i = headerIndex + 1; i < lines.length; i++) {
+  for (let i = startRow; i < lines.length; i++) {
     const line = lines[i];
     if (!line.trim()) continue;
     const cols = parseLine(line, delimiter);
@@ -189,8 +236,10 @@ export function parseQubitCsv(csvContent: string, defaultVolume: number = 50): Q
     let verdict: QCVerdict = 'PASS';
     if (concFlag === 'TOO_LOW' || rawRemark.toUpperCase().includes('FAIL')) {
       verdict = 'FAIL';
-    } else if (rawRemark.toLowerCase().includes('degraded') || rawRemark.toLowerCase().includes('partial')) {
+    } else if (rawRemark.toLowerCase().includes('partial')) {
       verdict = 'Partially Degraded';
+    } else if (rawRemark.toLowerCase().includes('degraded')) {
+      verdict = 'Degraded';
     }
 
     samples.push({
@@ -200,7 +249,7 @@ export function parseQubitCsv(csvContent: string, defaultVolume: number = 50): Q
       concentrationFlag: concFlag,
       volume: vol,
       poolId: poolId && poolId !== '-' ? poolId : null,
-      remarks: rawRemark || (verdict === 'FAIL' ? 'QC FAIL' : verdict === 'Partially Degraded' ? 'Partially Degraded' : 'QC PASS'),
+      remarks: rawRemark || (verdict === 'FAIL' ? 'QC FAIL' : verdict === 'Partially Degraded' ? 'Partially Degraded' : verdict === 'Degraded' ? 'Degraded' : 'QC PASS'),
       verdict
     });
   }

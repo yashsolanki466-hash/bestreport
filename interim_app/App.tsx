@@ -219,6 +219,22 @@ const STATIC_TEMPLATES: StaticContentTemplate[] = [
     qcDescriptionContent: 'The amplified libraries were analyzed on TapeStation 4150 (Agilent Technologies) using High Sensitivity D1000 ScreenTape® as per manufacturer\'s instructions.',
     conclusionHeader: 'Conclusions:',
     conclusionContent: '- The library was prepared from the samples by Twist NGS Library Preparation Kits for Illumina® (CAT No. /ID 104119).\n- The average size of libraries is 451bp for R6T1.\n- The library was sequenced on Illumina NovaseqX Plus platform using 2-x 150 bp chemistry to generate ~05-6GB/Sample.'
+  },
+  {
+    id: 'viral_wgs',
+    name: 'Viral Whole Genome Sequencing (RNA & DNA)',
+    description: 'Viral Whole Genome Sequencing & Analysis for RNA & DNA samples using iScript cDNA + Twist NGS Library Prep Kit.',
+    diffExplanation: 'Supports both Viral RNA (iScript™ cDNA Synthesis Kit Cat no. 1708890) and DNA using Twist NGS Library Preparation Kits (50 ng input) on Novaseq X Plus (~15GB/Sample).',
+    rnaExtractionHeader: 'Quantitative analysis of RNA and DNA:',
+    rnaExtractionContent: 'RNA and DNA concentrations were quantified using a Qubit® 4.0 Fluorometer. The quality assessment of RNA and DNA samples was performed using a NanoDrop spectrophotometer and agarose gel electrophoresis.',
+    libraryPrepHeader: 'Preparation of library:',
+    libraryPrepContent: 'For RNA Samples:\n- First step: RNA was converted to cDNA using the iScript™ cDNA Synthesis Kit (Cat no. 1708890), and the cDNA was used for library preparation.\n- Second step: The paired-end sequencing library was prepared using Twist NGS Library Preparation Kits for Illumina® (CAT No. /ID 104119). The library preparation process was initiated with 50 ng input. DNA was enzymatically sheared into smaller fragments by kit protocol and continuous step of end-repair and A-tailing where an ‘A’ is added to the 3’ ends making the DNA fragments ready for adapter ligation. Following this step, Illumina specific adapters are ligated to both ends of the DNA fragments. These adapters contain sequences essential for binding barcoded libraries to a flow cell for sequencing, allowing for PCR amplification of adapter-ligated fragments, and binding standard Illumina sequencing primers. To ensure maximum yields from limited amounts of starting material, a high-fidelity amplification step was performed using HiFi PCR Master Mix.\n\nFor DNA Samples:\n- The paired-end sequencing library was prepared using Twist NGS Library Preparation Kits for Illumina® (CAT No. /ID 104119). The library preparation process was initiated with 50 ng input. DNA was enzymatically sheared into smaller fragments by kit protocol and continuous step of end-repair and A-tailing where an ‘A’ is added to the 3’ ends making the DNA fragments ready for adapter ligation. Following this step, Illumina specific adapters are ligated to both ends of the DNA fragments. These adapters contain sequences essential for binding barcoded libraries to a flow cell for sequencing, allowing for PCR amplification of adapter-ligated fragments, and binding standard Illumina sequencing primers. To ensure maximum yields from limited amounts of starting material, a high-fidelity amplification step was performed using HiFi PCR Master Mix.',
+    sequencingHeader: 'Cluster Generation and Sequencing:',
+    sequencingContent: 'After obtaining the Qubit concentration for the library and the mean peak size from Tape Station profile, library will be loaded onto Illumina Novaseq X Plus for cluster generation and sequencing. Paired-End sequencing allows the template fragments to be sequenced in both the forward and reverse directions. The library molecules will bind to complementary adapter oligos on paired-end flow cell. The adapters are designed to allow selective cleavage of the forward strands after re-synthesis of the reverse strand during sequencing. The copied reverse strand is then used to sequence from the opposite end of the fragment.',
+    qcDescriptionHeader: 'Quantity and quality check (QC) of library on Agilent Tape Station 4150:',
+    qcDescriptionContent: 'The amplified libraries were analyzed on TapeStation 4150 (Agilent Technologies) using High Sensitivity D1000 ScreenTape® as per manufacturer\'s instructions.',
+    conclusionHeader: 'Conclusions:',
+    conclusionContent: '- The libraries were prepared from the samples by Twist NGS Library Preparation Kits for Illumina® (CAT No. /ID 104119).\n- The libraries were sequenced on Illumina Novaseq X Plus platform using 2 x 150 bp chemistry to generate ~15GB/Sample.'
   }
 ];
 
@@ -454,7 +470,7 @@ export default function App() {
 
   // 3. Static Content (using exact text from wet_lab_notes.txt)
   const [useStandardTemplate, setUseStandardTemplate] = useState(true);
-  const [selectedTemplateId, setSelectedTemplateId] = useState<'kapa' | 'bacteria' | 'hmr' | '16s' | 'its' | 'wgs' | 'wes' | 'shotgun_metagenomics'>('kapa');
+  const [selectedTemplateId, setSelectedTemplateId] = useState<'kapa' | 'bacteria' | 'hmr' | '16s' | 'its' | 'wgs' | 'wes' | 'shotgun_metagenomics' | 'viral_wgs'>('kapa');
 
   const [rnaExtractionHeader, setRnaExtractionHeader] = useState('Isolation and Quantitative analysis of RNA:');
   const [rnaExtractionMethod, setRnaExtractionMethod] = useState(STATIC_TEMPLATES[0].rnaExtractionContent);
@@ -471,7 +487,7 @@ export default function App() {
   const [conclusionHeader, setConclusionHeader] = useState('Conclusions:');
   const [conclusionSection, setConclusionSection] = useState(STATIC_TEMPLATES[0].conclusionContent);
 
-  const applyTemplate = (tplId: 'kapa' | 'bacteria' | 'hmr' | '16s' | 'its' | 'wgs' | 'wes' | 'shotgun_metagenomics') => {
+  const applyTemplate = (tplId: 'kapa' | 'bacteria' | 'hmr' | '16s' | 'its' | 'wgs' | 'wes' | 'shotgun_metagenomics' | 'viral_wgs') => {
     setSelectedTemplateId(tplId);
     const tpl = STATIC_TEMPLATES.find(t => t.id === tplId);
     if (tpl) {
@@ -587,6 +603,8 @@ export default function App() {
       if (selectedTemplateId !== 'shotgun_metagenomics') applyTemplate('shotgun_metagenomics');
     } else if (lower.includes('exome') || lower.includes('wes')) {
       if (selectedTemplateId !== 'wes') applyTemplate('wes');
+    } else if (lower.includes('viral')) {
+      if (selectedTemplateId !== 'viral_wgs') applyTemplate('viral_wgs');
     } else if (lower.includes('whole genome') || lower.includes('wgs')) {
       if (selectedTemplateId !== 'wgs') applyTemplate('wgs');
     } else if (lower.includes('bacteri')) {
@@ -603,13 +621,14 @@ export default function App() {
     serviceType.toLowerCase().includes('whole exome') ||
     serviceType.toLowerCase().includes('exome') ||
     (selectedTemplateId as string) === 'wes';
-  const isDna = isWgs ||
+  const isViralWgs = (selectedTemplateId as string) === 'viral_wgs' || serviceType.toLowerCase().includes('viral');
+  const isDna = !isViralWgs && (isWgs ||
     isWes ||
     serviceType.toLowerCase().includes('16s') ||
     serviceType.toLowerCase().includes('its') ||
     serviceType.toLowerCase().includes('dna') ||
     serviceType.toLowerCase().includes('metagenome') ||
-    (['16s', 'its', 'wgs', 'wes', 'shotgun_metagenomics'] as string[]).includes(selectedTemplateId);
+    (['16s', 'its', 'wgs', 'wes', 'shotgun_metagenomics'] as string[]).includes(selectedTemplateId));
 
   // Synchronize reportPages when service type or template changes
   useEffect(() => {
@@ -3830,7 +3849,7 @@ export default function App() {
                                 <div className="h-px flex-1 bg-outline-variant/20"></div>
                               </div>
                               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {STATIC_TEMPLATES.filter(t => ['wgs', 'wes'].includes(t.id)).map((tpl) => {
+                                {STATIC_TEMPLATES.filter(t => ['wgs', 'wes', 'viral_wgs'].includes(t.id)).map((tpl) => {
                                   const isSelected = selectedTemplateId === tpl.id;
                                   return (
                                     <div

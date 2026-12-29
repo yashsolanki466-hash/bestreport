@@ -312,6 +312,7 @@ export class ReportGenerator {
         }));
 
         const gelImg = qcReport.gel.images[0];
+        const gelImages = (qcReport.gel.images || []).filter(g => g && g.file);
 
         Object.assign(templateContext, {
           ngsId: qcReport.ngsId,
@@ -327,12 +328,13 @@ export class ReportGenerator {
           noteText,
           gelImage: gelImg?.file || (projectData as any).gel_image_src || '',
           gelCaption: gelImg?.caption || 'Figure 01. QC on 1.0 % agarose gel',
+          gelImages: gelImages.length > 0 ? gelImages : ((projectData as any).gel_image_src ? [{ id: 'gel1', file: (projectData as any).gel_image_src, caption: gelImg?.caption || 'Figure 01. QC on 1.0 % agarose gel' }] : []),
           gelLadder: qcReport.gel.ladder,
           samples: processedSamples,
           hasPoolId: processedSamples.some(s => s.poolId),
           showRemarksColumn: qcReport.showRemarksColumn,
           nanodropIncluded: qcReport.quant.nanodropIncluded,
-          totalPages: processedSamples.length > 16 || qcReport.quant.nanodropIncluded ? 3 : 2
+          totalPages: 3
         });
       }
 

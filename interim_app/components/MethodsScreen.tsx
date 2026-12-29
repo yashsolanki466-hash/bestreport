@@ -163,6 +163,7 @@ export default function MethodsScreen({
           { id: 'its', label: 'ITS Fungal' },
           { id: 'wgs', label: 'WGS' },
           { id: 'wes', label: 'WES Exome' },
+          { id: 'viral_wgs', label: 'Viral WGS' },
           { id: 'shotgun_metagenomics', label: 'Shotgun Metagenome' },
         ].map((kit) => (
           <button

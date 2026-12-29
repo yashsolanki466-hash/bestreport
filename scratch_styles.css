@@ -1,0 +1,651 @@
+/* ============================================================================
+ * DESIGN TOKENS - Single Source of Truth
+ * 
+ * This file contains all CSS custom properties for the RNA-Seq report template.
+ * Change values here to update appearance throughout the entire report.
+ * ============================================================================ */
+
+:root {
+    /* ========== COLOR PALETTE ========== */
+    /* Primary Brand Color */
+    --color-primary: #E06D1B;
+    --color-primary-hover: #C25A0F;
+    --color-primary-soft: #FDF1E7;
+    
+    /* Secondary Brand Color */
+    --color-secondary: #0F2547;
+    --color-secondary-soft: #EEF2F8;
+    
+    /* Accent Color */
+    --color-accent: #2B6CB0;
+    --color-accent-soft: #E8F1FB;
+    
+    /* Text Colors */
+    --color-text-main: #1C2430;
+    --color-text-muted: #5B6B7F;
+    --color-text-faint: #8A97A8;
+    
+    /* Background Colors */
+    --color-bg-body: #F3F4F7;
+    --color-bg-sidebar: rgba(255, 255, 255, 0.88);
+    --color-bg-paper: #FFFFFF;
+    
+    /* Borders */
+    --color-border: #E3E7ED;
+    --color-border-soft: #EDF0F4;
+    
+    /* Status Colors */
+    --color-success: #15803D;
+    --color-success-soft: #E9F7EF;
+    --color-warning: #B7791F;
+    --color-warning-soft: #FCF3DE;
+    --color-error: #B42318;
+    --color-error-soft: #FCEAE8;
+
+    /* ========== TYPOGRAPHY ========== */
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Outfit', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    
+    /* Font Sizes (scale) */
+    --font-size-xs: 10.5px;
+    --font-size-sm: 11px;
+    --font-size-base: 12.5px;
+    --font-size-md: 13px;
+    --font-size-lg: 14px;
+    --font-size-xl: 15px;
+    --font-size-2xl: 16px;
+    --font-size-3xl: 18px;
+    --font-size-4xl: 20px;
+    --font-size-5xl: 21px;
+    --font-size-6xl: 22px;
+    --font-size-7xl: 24px;
+    --font-size-8xl: 28px;
+    --font-size-9xl: 34px;
+    
+    /* Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Line Heights */
+    --line-height-tight: 1.4;
+    --line-height-normal: 1.55;
+    --line-height-relaxed: 1.7;
+
+    /* ========== SPACING SCALE ========== */
+    --space-0: 0;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 14px;
+    --space-5: 16px;
+    --space-6: 18px;
+    --space-7: 22px;
+    --space-8: 24px;
+    --space-9: 28px;
+    --space-10: 30px;
+    --space-11: 32px;
+    --space-12: 34px;
+    --space-13: 40px;
+    --space-14: 48px;
+    --space-15: 56px;
+
+    /* ========== SHADOWS ========== */
+    --shadow-card: 0 1px 2px rgba(15, 37, 71, 0.04), 0 8px 24px -8px rgba(15, 37, 71, 0.10);
+    --shadow-card-hover: 0 1px 2px rgba(15, 37, 71, 0.05), 0 16px 36px -10px rgba(15, 37, 71, 0.16);
+    --shadow-lg: 0 0 40px rgba(15, 37, 71, 0.18);
+
+    /* ========== BORDER RADIUS ========== */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 20px;
+
+    /* ========== EFFECTS ========== */
+    --blur-glass: blur(16px);
+
+    /* ========== TRANSITIONS ========== */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+    --transition-smooth: 0.25s ease;
+    --transition-slow: 0.3s ease;
+
+    /* ========== LAYOUT ========== */
+    --sidebar-width: 292px;
+    --container-max-width: 1080px;
+    --container-padding: 40px;
+    --section-padding: 48px 56px;
+
+    /* ========== Z-INDEX SCALE ========== */
+    --z-base: 0;
+    --z-dropdown: 100;
+    --z-sticky: 500;
+    --z-fixed: 1000;
+    --z-modal: 1010;
+}
+
+/* Print-specific color adjustments */
+@media print {
+    :root {
+        --color-bg-body: #FFFFFF;
+        --color-text-main: #000000;
+    }
+}
+
+/* ============================================================================
+ * BASE STYLES - Typography, Resets, and Foundational Styles
+ * ============================================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: rgba(224, 109, 27, 0.18);
+}
+
+/* ========== BODY & BACKGROUND ========== */
+body {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-body);
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(43, 108, 176, 0.05), transparent 32%),
+        radial-gradient(circle at 88% 92%, rgba(224, 109, 27, 0.05), transparent 32%);
+    margin: 0;
+    padding-left: var(--sidebar-width);
+    transition: background-color var(--transition-slow), 
+                color var(--transition-slow), 
+                padding-left var(--transition-slow);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-secondary);
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+h1.title {
+    font-size: var(--font-size-8xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-3);
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: var(--font-weight-bold);
+    margin-top: var(--space-9);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--color-primary);
+    position: relative;
+}
+
+h2::before {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+h3 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-semibold);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+}
+
+h4 {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+    color: var(--color-accent);
+}
+
+.subtitle {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-xl);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-10);
+    font-weight: var(--font-weight-normal);
+}
+
+/* ========== PARAGRAPH STYLES ========== */
+p {
+    margin: 0 0 var(--space-5) 0;
+    text-align: justify;
+    hyphens: auto;
+    font-size: var(--font-size-base);
+    color: var(--color-text-main);
+    line-height: var(--line-height-relaxed);
+}
+
+strong {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-secondary);
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* ========== CODE & MONOSPACE ========== */
+code, pre {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+code {
+    background: var(--color-bg-body);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+}
+
+pre {
+    background: var(--color-secondary);
+    color: #D7E0EA;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+/* ========== LISTS ========== */
+ul, ol {
+    margin: 0 0 var(--space-5) var(--space-6);
+    line-height: var(--line-height-relaxed);
+}
+
+li {
+    margin-bottom: var(--space-2);
+}
+
+/* ========== UTILITIES ========== */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-justify {
+    text-align: justify;
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-faint {
+    color: var(--color-text-faint);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.font-ui {
+    font-family: var(--font-ui);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.mt-1 { margin-top: var(--space-1); }
+.mb-1 { margin-bottom: var(--space-1); }
+
+.confidential {
+    font-family: var(--font-ui);
+    color: var(--color-text-faint);
+    font-size: var(--font-size-xs);
+    margin-top: var(--space-2);
+    text-align: right;
+}
+
+/* ============================================================================
+ * LAYOUT STYLES
+ * 
+ * Container, grid, flexbox, and structural layout styles.
+ * ============================================================================ */
+
+.section {
+    scroll-margin-top: var(--space-9);
+    background-color: var(--color-bg-paper);
+    border-radius: var(--radius-lg);
+    padding: var(--section-padding);
+    margin-bottom: var(--space-11);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+    page-break-inside: avoid;
+    position: relative;
+    transition: box-shadow var(--transition-smooth);
+}
+
+.section:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.main-container {
+    margin: var(--space-13) auto;
+    padding: 0 var(--container-padding);
+    max-width: var(--container-max-width);
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+/* ========== HEADER SECTION ========== */
+.header-date {
+    margin-left: auto;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.section-number {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+    margin-right: var(--space-2);
+}
+
+.section-title {
+    color: var(--color-secondary);
+}
+
+/* ========== COVER PAGE ========== */
+.cover-page {
+    height: auto;
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-15) var(--space-15);
+    box-sizing: border-box;
+    page-break-after: always;
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 100%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+    margin-bottom: var(--space-13);
+    overflow: hidden;
+}
+
+.cover-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-accent) 48%, var(--color-primary) 100%);
+}
+
+.cover-logo {
+    max-width: 300px;
+    margin-bottom: var(--space-13);
+}
+
+.cover-title {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-9xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-secondary);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.cover-subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-main);
+    margin-bottom: var(--space-12);
+    line-height: var(--line-height-tight);
+}
+
+.cover-details {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-15);
+}
+
+.submitted-by {
+    margin-top: var(--space-7);
+    color: var(--color-text-muted);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-base);
+    line-height: 1.55;
+}
+
+.submitted-to {
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-2xl);
+}
+
+/* ========== INLINE TABLE OF CONTENTS ========== */
+.inline-toc {
+    background: var(--color-bg-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-15);
+    box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-13);
+    page-break-after: always;
+}
+
+.inline-toc h2 {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-secondary);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: var(--space-10);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: none;
+    display: block;
+}
+
+.inline-toc h2::after,
+.inline-toc h2::before {
+    display: none;
+}
+
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-ui);
+}
+
+.toc-list li {
+    margin: var(--space-2) 0;
+}
+
+.toc-list li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--color-text-main);
+    font-size: var(--font-size-base);
+    transition: color var(--transition-fast);
+    gap: var(--space-2);
+}
+
+.toc-list li a:hover {
+    color: var(--color-primary);
+}
+
+.toc-list li a .title {
+    flex: 1;
+    text-align: left;
+}
+
+.toc-list li a .dots {
+    flex: 0 1 auto;
+    margin: 0 var(--space-2);
+    border-bottom: 1px dotted currentColor;
+    height: 0.5em;
+}
+
+.toc-list li a .page {
+    flex: 0 0 auto;
+    text-align: right;
+    min-width: 40px;
+    font-weight: var(--font-weight-medium);
+}
+
+/* Level styles for TOC */
+.toc-list li.level-1 > a {
+    font-weight: var(--font-weight-bold);
+    margin-top: var(--space-3);
+}
+
+.toc-list li.level-2 > a {
+    margin-left: var(--space-5);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+}
+
+.toc-list li.level-3 > a {
+    margin-left: var(--space-10);
+    font-size: var(--font-size-sm);
+}
+
+/* ========== METRIC CARDS/STATS ========== */
+.metric-card {
+    background: var(--color-bg-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    text-align: center;
+    transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.metric-card:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+}
+
+.metric-label {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-2);
+}
+
+.metric-value {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+/* ========== FLEXBOX UTILITIES ========== */
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-9 { gap: var(--space-9); }
+
+/* ========== MARGIN & PADDING UTILITIES ========== */
+.m-0 { margin: 0; }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.ml-0 { margin-left: 0; }
+.mr-0 { margin-right: 0; }
+
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+
+.p-0 { padding: 0; }
+.p-2 { padding: var(--space-2); }
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }

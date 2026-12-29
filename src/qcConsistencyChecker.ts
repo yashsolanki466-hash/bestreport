@@ -55,6 +55,7 @@ export function checkQCConsistency(report: QCReport): QCConsistencyResult {
   if (report.showRemarksColumn) {
     const fails = report.samples.filter(s => s.verdict === 'FAIL');
     const partials = report.samples.filter(s => s.verdict === 'Partially Degraded');
+    const degradeds = report.samples.filter(s => s.verdict === 'Degraded');
     const passes = report.samples.filter(s => s.verdict === 'PASS');
 
     // Check conclusion text parity if custom bullets are provided
@@ -67,6 +68,16 @@ export function checkQCConsistency(report: QCReport): QCConsistencyResult {
         if (missingPartials.length > 0) {
           errors.push(
             `Partially Degraded sample no. (${missingPartials.map(p => p.sn).join(', ')}) are missing from the conclusion text.`
+          );
+        }
+      }
+
+      // Check if degraded samples were omitted from conclusion
+      if (degradeds.length > 0) {
+        const missingDegradeds = degradeds.filter(d => !fullConclusion.includes(String(d.sn)));
+        if (missingDegradeds.length > 0) {
+          errors.push(
+            `Degraded sample no. (${missingDegradeds.map(d => d.sn).join(', ')}) are missing from the conclusion text.`
           );
         }
       }

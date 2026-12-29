@@ -118,13 +118,14 @@ export function generateConclusionBullets(report: QCReport): string[] {
   const sampleRows = report.samples || [];
   const fails = sampleRows.filter(s => s.verdict === 'FAIL');
   const partials = sampleRows.filter(s => s.verdict === 'Partially Degraded');
+  const degradeds = sampleRows.filter(s => s.verdict === 'Degraded');
   const passes = sampleRows.filter(s => s.verdict === 'PASS');
   const bullets: string[] = [];
   const count = report.totalSamples || sampleRows.length;
   const isPlural = count > 1;
 
   // Case 1: All PASS
-  if (fails.length === 0 && partials.length === 0) {
+  if (fails.length === 0 && partials.length === 0 && degradeds.length === 0) {
     bullets.push(isPlural ? `All ${report.analyte} samples PASSED QC criteria.` : `The ${report.analyte} sample PASSED the QC criteria.`);
     if (report.extras.identification) {
       bullets.push(`QC passed ${report.analyte} sample was subjected to identification using ${report.extras.identification.primer}.`);
@@ -137,23 +138,23 @@ export function generateConclusionBullets(report: QCReport): string[] {
   }
 
   // Case 2: All FAIL
-  if (passes.length === 0 && partials.length === 0) {
+  if (passes.length === 0 && partials.length === 0 && degradeds.length === 0) {
     bullets.push(isPlural ? `All ${report.analyte} samples FAILED QC criteria.` : `The sample FAILED QC criteria.`);
     return bullets;
   }
 
   // Case 3: Majority FAIL, minority PASS (e.g. NGS-260395)
-  if (passes.length > 0 && fails.length > passes.length && partials.length === 0) {
+  if (passes.length > 0 && fails.length > passes.length && partials.length === 0 && degradeds.length === 0) {
     const passNums = passes.map(s => s.sn).join(', ');
     bullets.push(`All ${report.analyte} samples FAILED QC, except sample No (${passNums}) which is QC PASSED.`);
     return bullets;
   }
 
-  // Case 4: General PASS with FAIL exceptions and/or Partially Degraded
+  // Case 4: General PASS with FAIL exceptions and/or Partially Degraded / Degraded
   if (fails.length > 0) {
     const failNums = fails.map(s => s.sn).join(',');
     bullets.push(`All ${report.analyte} samples PASSED QC criteria except sample no. (${failNums})`);
-  } else {
+  } else if (passes.length > 0) {
     bullets.push(`All ${report.analyte} samples PASSED QC criteria.`);
   }
 
@@ -162,7 +163,12 @@ export function generateConclusionBullets(report: QCReport): string[] {
     bullets.push(`Processing ahead with a partially degraded sample can have the risk of losing transcripts. Client confirmation is required to proceed further for sample no. (${partialNums}).`);
   }
 
-  if (passes.length > 0 || partials.length > 0) {
+  if (degradeds.length > 0) {
+    const degradedNums = degradeds.map(s => s.sn).join(',');
+    bullets.push(`Sample no. (${degradedNums}) showed degraded ${report.analyte} profile. Processing ahead with degraded samples can have the risk of losing transcripts. Client confirmation is required to proceed further for sample no. (${degradedNums}).`);
+  }
+
+  if (passes.length > 0 || partials.length > 0 || degradeds.length > 0) {
     bullets.push('QC passed Samples will be processed further for library preparation and sequencing.');
   }
 
@@ -185,8 +191,9 @@ export function generateNoteText(report: QCReport): string {
   const fails = sampleRows.filter(s => s.verdict === 'FAIL');
   const passes = sampleRows.filter(s => s.verdict === 'PASS');
   const partials = sampleRows.filter(s => s.verdict === 'Partially Degraded');
+  const degradeds = sampleRows.filter(s => s.verdict === 'Degraded');
 
-  if (passes.length === 0 && partials.length === 0 && fails.length > 0) {
+  if (passes.length === 0 && partials.length === 0 && degradeds.length === 0 && fails.length > 0) {
     return 'RE-SAMPLE REQUIRED';
   }
 

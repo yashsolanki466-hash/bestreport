@@ -1,6 +1,6 @@
 export type QCAnalyte = 'DNA' | 'RNA';
 export type QCExtractionMode = 'extracted' | 'received';
-export type QCVerdict = 'PASS' | 'Partially Degraded' | 'FAIL';
+export type QCVerdict = 'PASS' | 'Partially Degraded' | 'Degraded' | 'FAIL';
 export type QCConcentrationFlag = 'TOO_LOW' | 'NORMAL';
 
 export interface QCPIName {
@@ -25,6 +25,8 @@ export interface QCGelImageInfo {
   file: string;                 // Path or Base64 data URL
   caption: string;              // e.g. "Figure 01. QC on 1.0 % agarose gel (L- Hind III DNA Ladder)"
   laneRange?: string;           // e.g. "Lanes 1-18" if multi-strip
+  laneHeaders?: [string, string];
+  laneRows?: Array<{ laneId: string; sampleName: string }>;
 }
 
 export interface QCGelInfo {

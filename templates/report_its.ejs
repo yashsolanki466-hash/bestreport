@@ -1,8 +1,5 @@
 <% function isPlaceholder(src) { if (!src) return true; const lower=src.toLowerCase(); return
-    lower.includes('workflow.png') || lower.includes('workflow.svg'); } 
-    let tableNum = 1;
-    let figNum = 1;
-%>
+    lower.includes('workflow.png') || lower.includes('workflow.svg'); } let tableNum=1; let figNum=1; %>
     <!DOCTYPE html>
     <html lang="en">
 
@@ -1037,7 +1034,7 @@
                     background: transparent !important;
                 }
 
-                .main-container > .section:first-of-type,
+                .main-container>.section:first-of-type,
                 #section-1,
                 #section-2,
                 #section-6,
@@ -1121,7 +1118,12 @@
                     display: table-header-group;
                 }
 
-                h1, h2, h3, h4, h5, h6 {
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6 {
                     page-break-after: avoid !important;
                     break-after: avoid !important;
                     page-break-before: auto;
@@ -1487,41 +1489,49 @@
                             metagenome_taxonomy_distribution) { %>
                             <li><a href="#section-8-2-2" class="toc-level-2">8.2.2 Taxonomy Distribution</a></li>
                             <% } %>
-                        <% let sideSec8 = 3; %>
-                        <% if (typeof metagenome_heatmap_src !=='undefined' && metagenome_heatmap_src &&
-                            !isPlaceholder(metagenome_heatmap_src)) { %>
-                            <li><a href="#section-8-3" class="toc-level-2">8.<%= sideSec8++ %> Feature/OTU heatmap</a></li>
-                            <% } %>
-                                <% if ((typeof metagenome_alpha_plot_src !=='undefined' &&
-                                    metagenome_alpha_plot_src && !isPlaceholder(metagenome_alpha_plot_src)) ||
-                                    (typeof metagenome_alpha_diversity !=='undefined' &&
-                                    metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0)) { %>
-                                    <li><a href="#section-8-4" class="toc-level-2">8.<%= sideSec8++ %> α-Diversity</a></li>
-                                    <% } %>
-                                        <% if ((typeof metagenome_rarefaction_src !=='undefined' &&
-                                            metagenome_rarefaction_src &&
-                                            !isPlaceholder(metagenome_rarefaction_src)) || (typeof
-                                            metagenome_rarefaction_html_src !=='undefined' &&
-                                            metagenome_rarefaction_html_src)) { %>
-                                            <li><a href="#section-8-5" class="toc-level-2">8.<%= sideSec8++ %> Rarefaction
-                                                    plot</a></li>
-                                            <% } %>
-                                                <% if ((typeof metagenome_pcoa_src !=='undefined' &&
-                                                    metagenome_pcoa_src && !isPlaceholder(metagenome_pcoa_src))
-                                                    || (typeof metagenome_pcoa_html_src !=='undefined' &&
-                                                    metagenome_pcoa_html_src) || (typeof metagenome_beta_matrix
-                                                    !=='undefined' && metagenome_beta_matrix)) { %>
-                                                    <li><a href="#section-8-6" class="toc-level-2">8.<%= sideSec8++ %> Beta
-                                                            Diversity</a></li>
-                                                    <% } %>
-                                                        <% if ((typeof metagenome_krona_src !=='undefined' &&
-                                                            metagenome_krona_src &&
-                                                            !isPlaceholder(metagenome_krona_src)) || (typeof
-                                                            metagenome_krona_html_src !=='undefined' &&
-                                                            metagenome_krona_html_src)) { %>
-                                                            <li><a href="#section-8-7" class="toc-level-2">8.<%= sideSec8++ %>
-                                                                    Krona graph</a></li>
-                                                            <% } %>
+                                <% let sideSec8=3; %>
+                                    <% if (typeof metagenome_heatmap_src !=='undefined' && metagenome_heatmap_src &&
+                                        !isPlaceholder(metagenome_heatmap_src)) { %>
+                                        <li><a href="#section-8-3" class="toc-level-2">8.<%= sideSec8++ %> Feature/OTU
+                                                    heatmap</a></li>
+                                        <% } %>
+                                            <% if ((typeof metagenome_alpha_plot_src !=='undefined' &&
+                                                metagenome_alpha_plot_src && !isPlaceholder(metagenome_alpha_plot_src))
+                                                || (typeof metagenome_alpha_diversity !=='undefined' &&
+                                                metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0)) {
+                                                %>
+                                                <li><a href="#section-8-4" class="toc-level-2">8.<%= sideSec8++ %>
+                                                            α-Diversity</a></li>
+                                                <% } %>
+                                                    <% if ((typeof metagenome_rarefaction_src !=='undefined' &&
+                                                        metagenome_rarefaction_src &&
+                                                        !isPlaceholder(metagenome_rarefaction_src)) || (typeof
+                                                        metagenome_rarefaction_html_src !=='undefined' &&
+                                                        metagenome_rarefaction_html_src)) { %>
+                                                        <li><a href="#section-8-5" class="toc-level-2">8.<%= sideSec8++
+                                                                    %> Rarefaction
+                                                                    plot</a></li>
+                                                        <% } %>
+                                                            <% if ((typeof metagenome_pcoa_src !=='undefined' &&
+                                                                metagenome_pcoa_src &&
+                                                                !isPlaceholder(metagenome_pcoa_src)) || (typeof
+                                                                metagenome_pcoa_html_src !=='undefined' &&
+                                                                metagenome_pcoa_html_src) || (typeof
+                                                                metagenome_beta_matrix !=='undefined' &&
+                                                                metagenome_beta_matrix)) { %>
+                                                                <li><a href="#section-8-6" class="toc-level-2">8.<%=
+                                                                            sideSec8++ %> Beta
+                                                                            Diversity</a></li>
+                                                                <% } %>
+                                                                    <% if ((typeof metagenome_krona_src !=='undefined'
+                                                                        && metagenome_krona_src &&
+                                                                        !isPlaceholder(metagenome_krona_src)) || (typeof
+                                                                        metagenome_krona_html_src !=='undefined' &&
+                                                                        metagenome_krona_html_src)) { %>
+                                                                        <li><a href="#section-8-7"
+                                                                                class="toc-level-2">8.<%= sideSec8++ %>
+                                                                                    Krona graph</a></li>
+                                                                        <% } %>
                     </ul>
                 </li>
 
@@ -1557,29 +1567,33 @@
                     <div style="font-size: 20px; color: var(--primary-color); font-weight: 700; margin-bottom: 2px;">
                         <%= typeof submitted_to !=='undefined' && submitted_to ? submitted_to : client_name %>
                     </div>
-                    <% if (typeof client_org !== 'undefined' && client_org && !/soil|rhizosphere|susceptible|variety/i.test(client_org) && client_org.trim().toUpperCase() !== 'INDIA') { %>
-                    <div style="font-size: 14px; color: var(--text-main); font-weight: 500;">
-                        <%= client_org %>
-                    </div>
-                    <% } %>
-                    <div style="font-size: 14px; color: var(--text-main); font-weight: 500; margin-top: 1px;">
-                        INDIA
-                    </div>
+                    <% if (typeof client_org !=='undefined' && client_org &&
+                        !/soil|rhizosphere|susceptible|variety/i.test(client_org) && client_org.trim().toUpperCase()
+                        !=='INDIA' ) { %>
+                        <div style="font-size: 14px; color: var(--text-main); font-weight: 500;">
+                            <%= client_org %>
+                        </div>
+                        <% } %>
+                            <div style="font-size: 14px; color: var(--text-main); font-weight: 500; margin-top: 1px;">
+                                INDIA
+                            </div>
 
-                    <div class="submitted-by">
-                        <div
-                            style="font-weight: 600; margin-top: 18px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px;">
-                            Submitted by:</div>
-                        <div style="font-weight: 700; color: var(--secondary-color); font-size: 13px; margin-top: 2px;">
-                            Unigenome</div>
-                        <div style="font-size: 11px;">A life sciences division of Unipath Specialty Laboratory Ltd.
-                        </div>
-                        <div style="font-size: 11px; margin-top: 2px; color: var(--text-muted);">
-                            3rd Floor, PASL House | Beside Sahjanand College | Panjara pol, Ambawadi,<br>
-                            Ahmedabad – 380015 | Gujarat, India<br>
-                            Tel: +91-79-66197701 | genomics@unipath.in | www.unigenome.in
-                        </div>
-                    </div>
+                            <div class="submitted-by">
+                                <div
+                                    style="font-weight: 600; margin-top: 18px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px;">
+                                    Submitted by:</div>
+                                <div
+                                    style="font-weight: 700; color: var(--secondary-color); font-size: 13px; margin-top: 2px;">
+                                    Unigenome</div>
+                                <div style="font-size: 11px;">A life sciences division of Unipath Specialty Laboratory
+                                    Ltd.
+                                </div>
+                                <div style="font-size: 11px; margin-top: 2px; color: var(--text-muted);">
+                                    3rd Floor, PASL House | Beside Sahjanand College | Panjara pol, Ambawadi,<br>
+                                    Ahmedabad – 380015 | Gujarat, India<br>
+                                    Tel: +91-79-66197701 | genomics@unipath.in | www.unigenome.in
+                                </div>
+                            </div>
                 </div>
 
                 <div
@@ -1657,61 +1671,73 @@
                                         Distribution</span><span class="dots"></span><span class="page">10</span></a>
                             </li>
                             <% } %>
-                        <% let inlineSec8 = 3; %>
-                        <% if (typeof metagenome_heatmap_src !=='undefined' && metagenome_heatmap_src &&
-                            !isPlaceholder(metagenome_heatmap_src)) { %>
-                            <li class="level-2"><a href="#section-8-3"><span class="title">8.<%= inlineSec8++ %> Feature/OTU
-                                        heatmap</span><span class="dots"></span><span class="page">12</span></a>
-                            </li>
-                            <% } %>
-                                <% if ((typeof metagenome_alpha_plot_src !=='undefined' &&
-                                    metagenome_alpha_plot_src && !isPlaceholder(metagenome_alpha_plot_src)) ||
-                                    (typeof metagenome_alpha_diversity !=='undefined' &&
-                                    metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0)) { %>
-                                    <li class="level-2"><a href="#section-8-4"><span class="title">8.<%= inlineSec8++ %>
-                                                α-Diversity</span><span class="dots"></span><span
-                                                class="page">13</span></a></li>
-                                    <% } %>
-                                        <% if ((typeof metagenome_rarefaction_src !=='undefined' &&
-                                            metagenome_rarefaction_src &&
-                                            !isPlaceholder(metagenome_rarefaction_src)) || (typeof
-                                            metagenome_rarefaction_html_src !=='undefined' &&
-                                            metagenome_rarefaction_html_src)) { %>
-                                            <li class="level-2"><a href="#section-8-5"><span class="title">8.<%= inlineSec8++ %>
-                                                        Rarefaction plot</span><span class="dots"></span><span
-                                                        class="page">14</span></a></li>
-                                            <% } %>
-                                                <% if ((typeof metagenome_pcoa_src !=='undefined' &&
-                                                    metagenome_pcoa_src && !isPlaceholder(metagenome_pcoa_src))
-                                                    || (typeof metagenome_pcoa_html_src !=='undefined' &&
-                                                    metagenome_pcoa_html_src) || (typeof metagenome_beta_matrix
-                                                    !=='undefined' && metagenome_beta_matrix)) { %>
-                                                    <li class="level-2"><a href="#section-8-6"><span
-                                                                class="title">8.<%= inlineSec8++ %> Beta Diversity</span><span
-                                                                class="dots"></span><span
-                                                                class="page">15</span></a></li>
-                                                    <% } %>
-                                                        <% if ((typeof metagenome_krona_src !=='undefined' &&
-                                                            metagenome_krona_src &&
-                                                            !isPlaceholder(metagenome_krona_src)) || (typeof
-                                                            metagenome_krona_html_src !=='undefined' &&
-                                                            metagenome_krona_html_src)) { %>
-                                                            <li class="level-2"><a href="#section-8-7"><span
-                                                                        class="title">8.<%= inlineSec8++ %> Krona
-                                                                        graph</span><span
-                                                                        class="dots"></span><span
-                                                                        class="page">17</span></a></li>
-                                                            <% } %>
-                                                                        <li class="level-1"><a href="#section-9"><span
-                                                                                    class="title">9. Data
-                                                                                    Deliverables</span><span
+                                <% let inlineSec8=3; %>
+                                    <% if (typeof metagenome_heatmap_src !=='undefined' && metagenome_heatmap_src &&
+                                        !isPlaceholder(metagenome_heatmap_src)) { %>
+                                        <li class="level-2"><a href="#section-8-3"><span class="title">8.<%=
+                                                        inlineSec8++ %> Feature/OTU
+                                                        heatmap</span><span class="dots"></span><span
+                                                    class="page">12</span></a>
+                                        </li>
+                                        <% } %>
+                                            <% if ((typeof metagenome_alpha_plot_src !=='undefined' &&
+                                                metagenome_alpha_plot_src && !isPlaceholder(metagenome_alpha_plot_src))
+                                                || (typeof metagenome_alpha_diversity !=='undefined' &&
+                                                metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0)) {
+                                                %>
+                                                <li class="level-2"><a href="#section-8-4"><span class="title">8.<%=
+                                                                inlineSec8++ %>
+                                                                α-Diversity</span><span class="dots"></span><span
+                                                            class="page">13</span></a></li>
+                                                <% } %>
+                                                    <% if ((typeof metagenome_rarefaction_src !=='undefined' &&
+                                                        metagenome_rarefaction_src &&
+                                                        !isPlaceholder(metagenome_rarefaction_src)) || (typeof
+                                                        metagenome_rarefaction_html_src !=='undefined' &&
+                                                        metagenome_rarefaction_html_src)) { %>
+                                                        <li class="level-2"><a href="#section-8-5"><span
+                                                                    class="title">8.<%= inlineSec8++ %>
+                                                                        Rarefaction plot</span><span
+                                                                    class="dots"></span><span class="page">14</span></a>
+                                                        </li>
+                                                        <% } %>
+                                                            <% if ((typeof metagenome_pcoa_src !=='undefined' &&
+                                                                metagenome_pcoa_src &&
+                                                                !isPlaceholder(metagenome_pcoa_src)) || (typeof
+                                                                metagenome_pcoa_html_src !=='undefined' &&
+                                                                metagenome_pcoa_html_src) || (typeof
+                                                                metagenome_beta_matrix !=='undefined' &&
+                                                                metagenome_beta_matrix)) { %>
+                                                                <li class="level-2"><a href="#section-8-6"><span
+                                                                            class="title">8.<%= inlineSec8++ %> Beta
+                                                                                Diversity</span><span
+                                                                            class="dots"></span><span
+                                                                            class="page">15</span></a></li>
+                                                                <% } %>
+                                                                    <% if ((typeof metagenome_krona_src !=='undefined'
+                                                                        && metagenome_krona_src &&
+                                                                        !isPlaceholder(metagenome_krona_src)) || (typeof
+                                                                        metagenome_krona_html_src !=='undefined' &&
+                                                                        metagenome_krona_html_src)) { %>
+                                                                        <li class="level-2"><a href="#section-8-7"><span
+                                                                                    class="title">8.<%= inlineSec8++ %>
+                                                                                        Krona
+                                                                                        graph</span><span
                                                                                     class="dots"></span><span
-                                                                                    class="page">18</span></a></li>
-                                                                        <li class="level-1"><a href="#section-10"><span
-                                                                                    class="title">10.
-                                                                                    Reference</span><span
-                                                                                    class="dots"></span><span
-                                                                                    class="page">22</span></a></li>
+                                                                                    class="page">17</span></a></li>
+                                                                        <% } %>
+                                                                            <li class="level-1"><a
+                                                                                    href="#section-9"><span
+                                                                                        class="title">9. Data
+                                                                                        Deliverables</span><span
+                                                                                        class="dots"></span><span
+                                                                                        class="page">18</span></a></li>
+                                                                            <li class="level-1"><a
+                                                                                    href="#section-10"><span
+                                                                                        class="title">10.
+                                                                                        Reference</span><span
+                                                                                        class="dots"></span><span
+                                                                                        class="page">22</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -1810,7 +1836,8 @@
 
                 <div id="section-3-1">
                     <h3>3.1 <%= typeof rna_isolation_qc_header !=='undefined' && rna_isolation_qc_header ?
-                            rna_isolation_qc_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '') : 'Isolation and Quantitative analysis of DNA' %>
+                            rna_isolation_qc_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '' )
+                            : 'Isolation and Quantitative analysis of DNA' %>
                     </h3>
                     <p><%- typeof rna_isolation_qc !=='undefined' && rna_isolation_qc ? rna_isolation_qc
                             : 'DNA was extracted from Phylloplane/Rhizoplane using Alexgen Soil DNA Kit. (Cat. No. 1008). DNA quantity was measured using Qubit® 4.0 fluorometer and quality. Isolated DNA were amplified with ITS Specific Primer (ITS2F and ITS2R) amplicon were analyzed by gel electrophoresis.'
@@ -1818,46 +1845,78 @@
                 </div>
 
                 <div id="section-3-2">
-                    <h3>3.2 <%= typeof library_preparation_header !== 'undefined' && library_preparation_header ?
-                            library_preparation_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '') : 'Preparation of library' %></h3>
-                    <% if (typeof library_preparation !== 'undefined' && library_preparation && library_preparation.trim()) { %>
+                    <h3>3.2 <%= typeof library_preparation_header !=='undefined' && library_preparation_header ?
+                            library_preparation_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '' )
+                            : 'Preparation of library' %>
+                    </h3>
+                    <% if (typeof library_preparation !=='undefined' && library_preparation &&
+                        library_preparation.trim()) { %>
                         <% if (/<[a-z][\s\S]*>/i.test(library_preparation)) { %>
                             <%- library_preparation %>
-                        <% } else { %>
-                            <% var lpParas = library_preparation.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean); %>
-                            <% lpParas.forEach(function(p) { %>
-                                <% if (/primer|TCGT|GTCT|[ACGT]{20,}/i.test(p) && !p.toLowerCase().startsWith('the amplicon') && !p.toLowerCase().startsWith('afterwards') && !p.toLowerCase().startsWith('the library')) { %>
-                                    <div class="info-box" style="white-space: pre-line;"><%= p %></div>
                                 <% } else { %>
-                                    <p><%= p %></p>
-                                <% } %>
-                            <% }); %>
-                        <% } %>
-                    <% } else { %>
-                        <p>The amplicon library was prepared using Nextera XT Index Kit (Illumina Inc.) as per the 16S Metagenomic Sequencing Library preparation protocol. Primers for the amplification of the ITS2 hyper-variable region we are using following primers.</p>
-                        <div class="info-box">
-                            <strong>ITS2-Forward PCR Forward Primer:</strong><br>
-                            <code class="mono">TCGTCGGCAGCGTCAGATGTGTATAAGAGACAGGCATCGATGAAGAACGCAGC</code><br><br>
-                            <strong>ITS2-Reverse PCR Reverse Primer:</strong><br>
-                            <code class="mono">GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAGTCCTCCGCTTATTGATATGC</code>
-                        </div>
-                        <p>Afterwards, PCR products were purified by using Ampure XP beads. The purified amplicons were
-                            subjected to index PCR using Nextera XT indices kit. The resulting indexed amplicons were
-                            purified using AmPure XP beads and checked on Agilent tapestation. Libraries were quantified
-                            Qubit Fluorometer 4.0 using Qubit 1xdsDNA HS Assay kit (Invitrogen Technologies).</p>
-                    <% } %>
+                                    <% var lpParas=library_preparation.split(/\n\s*\n/).map(p=>
+                                        p.trim()).filter(Boolean); %>
+                                        <% lpParas.forEach(function(p) { %>
+                                            <% if (/primer|TCGT|GTCT|[ACGT]{20,}/i.test(p) &&
+                                                !p.toLowerCase().startsWith('the amplicon') &&
+                                                !p.toLowerCase().startsWith('afterwards') &&
+                                                !p.toLowerCase().startsWith('the library')) { %>
+                                                <div class="info-box" style="white-space: pre-line;">
+                                                    <%= p %>
+                                                </div>
+                                                <% } else { %>
+                                                    <p>
+                                                        <%= p %>
+                                                    </p>
+                                                    <% } %>
+                                                        <% }); %>
+                                                            <% } %>
+                                                                <% } else { %>
+                                                                    <p>The amplicon library was prepared using Nextera
+                                                                        XT Index Kit (Illumina Inc.) as per the 16S
+                                                                        Metagenomic Sequencing Library preparation
+                                                                        protocol. Primers for the amplification of the
+                                                                        ITS2 hyper-variable region we are using
+                                                                        following primers.</p>
+                                                                    <div class="info-box">
+                                                                        <strong>ITS2-Forward PCR Forward
+                                                                            Primer:</strong><br>
+                                                                        <code
+                                                                            class="mono">TCGTCGGCAGCGTCAGATGTGTATAAGAGACAGGCATCGATGAAGAACGCAGC</code><br><br>
+                                                                        <strong>ITS2-Reverse PCR Reverse
+                                                                            Primer:</strong><br>
+                                                                        <code
+                                                                            class="mono">GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAGTCCTCCGCTTATTGATATGC</code>
+                                                                    </div>
+                                                                    <p>Afterwards, PCR products were purified by using
+                                                                        Ampure XP beads. The purified amplicons were
+                                                                        subjected to index PCR using Nextera XT indices
+                                                                        kit. The resulting indexed amplicons were
+                                                                        purified using AmPure XP beads and checked on
+                                                                        Agilent tapestation. Libraries were quantified
+                                                                        Qubit Fluorometer 4.0 using Qubit 1xdsDNA HS
+                                                                        Assay kit (Invitrogen Technologies).</p>
+                                                                    <% } %>
                 </div>
 
                 <div id="section-3-3">
-                    <h3>3.3 <%= typeof library_qc_header !== 'undefined' && library_qc_header ?
-                            library_qc_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '') : 'Quantity and quality check (QC) of library on Agilent Tape Station 4150' %></h3>
-                    <p><%- typeof library_qc !== 'undefined' && library_qc ? library_qc : 'The amplified libraries were analyzed on TapeStation 4150 (Agilent Technologies) using High Sensitivity D1000 ScreenTape® as per manufacturer\'s instructions.' %></p>
+                    <h3>3.3 <%= typeof library_qc_header !=='undefined' && library_qc_header ?
+                            library_qc_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '' )
+                            : 'Quantity and quality check (QC) of library on Agilent Tape Station 4150' %>
+                    </h3>
+                    <p><%- typeof library_qc !=='undefined' && library_qc ? library_qc
+                            : 'The amplified libraries were analyzed on TapeStation 4150 (Agilent Technologies) using High Sensitivity D1000 ScreenTape® as per manufacturer\'
+                            s instructions.' %></p>
                 </div>
 
                 <div id="section-3-4">
-                    <h3>3.4 <%= typeof cluster_generation_header !== 'undefined' && cluster_generation_header ?
-                            cluster_generation_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '') : 'Cluster Generation and Sequencing' %></h3>
-                    <p><%- typeof cluster_generation !== 'undefined' && cluster_generation ? cluster_generation : 'The pooled PCR products (library) were loaded on sequencer for cluster generation by hybridization onto the oligonucleotide-coated surface of the flowcell. Immobilized DNA template copies were amplified by bridge amplification to generate clonal DNA clusters. Sequencing was performed using PE300 kit for sequencing of ITS sequencing on Miseq platform.' %></p>
+                    <h3>3.4 <%= typeof cluster_generation_header !=='undefined' && cluster_generation_header ?
+                            cluster_generation_header.replace(/^\d+(\.\d+)?\s*[:.-]?\s*/, '' )
+                            : 'Cluster Generation and Sequencing' %>
+                    </h3>
+                    <p><%- typeof cluster_generation !=='undefined' && cluster_generation ? cluster_generation
+                            : 'The pooled PCR products (library) were loaded on sequencer for cluster generation by hybridization onto the oligonucleotide-coated surface of the flowcell. Immobilized DNA template copies were amplified by bridge amplification to generate clonal DNA clusters. Sequencing was performed using PE300 kit for sequencing of ITS sequencing on Miseq platform.'
+                            %></p>
                 </div>
             </div>
 
@@ -1916,7 +1975,8 @@
                                     <th>Sample ID</th>
                                     <th>Concentration (ng/µl)</th>
                                     <th>Volume (µl)</th>
-                                    <th>Yield (<%= (typeof qubit_yield_unit !== 'undefined' && qubit_yield_unit) ? qubit_yield_unit : 'ng' %>)</th>
+                                    <th>Yield (<%= (typeof qubit_yield_unit !=='undefined' && qubit_yield_unit) ?
+                                            qubit_yield_unit : 'ng' %>)</th>
                                     <th>Remarks</th>
                                 </tr>
                             </thead>
@@ -2003,7 +2063,7 @@
                     <% if (typeof conclusions !=='undefined' && conclusions && conclusions.length> 0) { %>
                         <% conclusions.forEach(c=> { %>
                             <li>
-                                <%= String(c || '').replace(/^[-\u2013\u2014\u2022*\s]+/, '') %>
+                                <%= String(c || '' ).replace(/^[-\u2013\u2014\u2022*\s]+/, '' ) %>
                             </li>
                             <% }) %>
                                 <% } else { %>
@@ -2011,7 +2071,8 @@
                                     </li>
                                     <li>The average size of libraries is 544bp respectively for samples Pool-1.</li>
                                     <li>The libraries were sequenced on Illumina Miseq platform (2 x 300 bp chemistry)
-                                        to generate <%= typeof data_throughput !== "undefined" && data_throughput ? data_throughput : "~60,000 reads/sample" %>.</li>
+                                        to generate <%= typeof data_throughput !=="undefined" && data_throughput ?
+                                            data_throughput : "~60,000 reads/sample" %>.</li>
                                     <% } %>
                 </ul>
             </div>
@@ -2152,7 +2213,8 @@
                                     <h5 class="step-title">Data Import</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Importing of demultiplexed paired-end fastq data as QIIME 2 artifacts.</p>
+                            <p class="step-desc">Importing of demultiplexed paired-end fastq data as QIIME 2 artifacts.
+                            </p>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2188,7 +2250,8 @@
                                     <h5 class="step-title">Quality Filtering</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Filtering of joined reads based on quality to remove low-quality reads.</p>
+                            <p class="step-desc">Filtering of joined reads based on quality to remove low-quality reads.
+                            </p>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2200,11 +2263,21 @@
                                     <h5 class="step-title">Denoising (ASVs)</h5>
                                 </div>
                             </div>
-                            <% if ((typeof organism !== 'undefined' && organism && /fung/i.test(organism)) || (typeof reference_organism !== 'undefined' && reference_organism && /fung/i.test(reference_organism))) { %>
-                            <p class="step-desc">Denoising the reads to correct it and get amplicon sequence variants (ASVs) with a UNITE fungal ITS database reference (99% clustered OTUs from Unite version 10) as a positive filter. The reference is only used to assess whether each sequence is likely to be ITS. However, the reference is not used to characterize the sequences.</p>
-                            <% } else { %>
-                            <p class="step-desc">Denoising the reads to correct it and get amplicon sequence variants (ASVs) with a Unite ITS reference (99% clustered OTUs from Unite version10) as a positive filter. The reference is only used to assess whether each sequence is likely to be ITS. However, the reference is not used to characterize the sequences.</p>
-                            <% } %>
+                            <% if ((typeof organism !=='undefined' && organism && /fung/i.test(organism)) || (typeof
+                                reference_organism !=='undefined' && reference_organism &&
+                                /fung/i.test(reference_organism))) { %>
+                                <p class="step-desc">Denoising the reads to correct it and get amplicon sequence
+                                    variants (ASVs) with a UNITE fungal ITS database reference (99% clustered OTUs from
+                                    Unite version 10) as a positive filter. The reference is only used to assess whether
+                                    each sequence is likely to be ITS. However, the reference is not used to
+                                    characterize the sequences.</p>
+                                <% } else { %>
+                                    <p class="step-desc">Denoising the reads to correct it and get amplicon sequence
+                                        variants (ASVs) with a Unite ITS reference (99% clustered OTUs from Unite
+                                        version10) as a positive filter. The reference is only used to assess whether
+                                        each sequence is likely to be ITS. However, the reference is not used to
+                                        characterize the sequences.</p>
+                                    <% } %>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2216,11 +2289,18 @@
                                     <h5 class="step-title">Taxonomy Assignment</h5>
                                 </div>
                             </div>
-                            <% if ((typeof organism !== 'undefined' && organism && /fung/i.test(organism)) || (typeof reference_organism !== 'undefined' && reference_organism && /fung/i.test(reference_organism))) { %>
-                            <p class="step-desc">Assigning taxonomy to ASVs against ITS sequences from unite database having all fungal version10 clustered at 99%. Here, "classify-sklearn" was used which is a pre-fitted sklearn-based taxonomy classifier.</p>
-                            <% } else { %>
-                            <p class="step-desc">Assigning taxonomy to ASVs against ITS sequences from unite database having all eukaryotes version10 clustered at 99%. Here, "classify-sklearn" was used which is a pre-fitted sklearn-based taxonomy classifier.</p>
-                            <% } %>
+                            <% if ((typeof organism !=='undefined' && organism && /fung/i.test(organism)) || (typeof
+                                reference_organism !=='undefined' && reference_organism &&
+                                /fung/i.test(reference_organism))) { %>
+                                <p class="step-desc">Assigning taxonomy to ASVs against ITS sequences from unite
+                                    database having all fungal version10 clustered at 99%. Here, "classify-sklearn" was
+                                    used which is a pre-fitted sklearn-based taxonomy classifier.</p>
+                                <% } else { %>
+                                    <p class="step-desc">Assigning taxonomy to ASVs against ITS sequences from unite
+                                        database having all eukaryotes version10 clustered at 99%. Here,
+                                        "classify-sklearn" was used which is a pre-fitted sklearn-based taxonomy
+                                        classifier.</p>
+                                    <% } %>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2232,7 +2312,8 @@
                                     <h5 class="step-title">Feature Filtration</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Filtration of feature table to remove rare variants and contaminant (mitochondria) and unclassified ASVs as obtained after taxonomy assignment.</p>
+                            <p class="step-desc">Filtration of feature table to remove rare variants and contaminant
+                                (mitochondria) and unclassified ASVs as obtained after taxonomy assignment.</p>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2268,7 +2349,8 @@
                                     <h5 class="step-title">Rarefaction curves</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Generating rarefaction curves to determine whether sufficient sequencing is done or not.</p>
+                            <p class="step-desc">Generating rarefaction curves to determine whether sufficient
+                                sequencing is done or not.</p>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2280,7 +2362,8 @@
                                     <h5 class="step-title">Diversity Metrics</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Calculating alpha and beta diversity metrics and generating ordination plots (such as PCoA plots for Bray-Curtis distances).</p>
+                            <p class="step-desc">Calculating alpha and beta diversity metrics and generating ordination
+                                plots (such as PCoA plots for Bray-Curtis distances).</p>
                         </div>
                         <div class="qiime-pipeline-step">
                             <div class="step-header">
@@ -2292,7 +2375,8 @@
                                     <h5 class="step-title">Krona Graph</h5>
                                 </div>
                             </div>
-                            <p class="step-desc">Krona graph was then plotted using feature table and taxa information.</p>
+                            <p class="step-desc">Krona graph was then plotted using feature table and taxa information.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -2389,422 +2473,691 @@
                                         <p class="caption">Figure <%= figNum %>: Interactive Taxonomy Barplot</p>
                                     </div>
                                     <% } %>
-                                <% if ((typeof metagenome_phylum_chart_src !=='undefined' && metagenome_phylum_chart_src && !isPlaceholder(metagenome_phylum_chart_src)) || (typeof metagenome_phylum_html_src !=='undefined' && metagenome_phylum_html_src)) { figNum++; } %>
+                                        <% if ((typeof metagenome_phylum_chart_src !=='undefined' &&
+                                            metagenome_phylum_chart_src && !isPlaceholder(metagenome_phylum_chart_src))
+                                            || (typeof metagenome_phylum_html_src !=='undefined' &&
+                                            metagenome_phylum_html_src)) { figNum++; } %>
 
-                                        <div class="note-block"><strong>Note:</strong> The above taxonomy bar plot is
-                                            interactive and allows visualization of taxonomic composition at different
-                                            taxonomic levels. By default, Level 1 taxonomy is displayed. Other taxonomic
-                                            levels (e.g., Phylum, Class, Order, Family, Genus, or Species) can be
-                                            selected using the Taxonomic Level drop-down menu, and samples can be
-                                            organized using the Sort Samples By option. The interactive visualization is
-                                            available in 05_Taxonomy_barplot/index.html</div>
+                                            <div class="note-block"><strong>Note:</strong> The above taxonomy bar plot
+                                                is
+                                                interactive and allows visualization of taxonomic composition at
+                                                different
+                                                taxonomic levels. By default, Level 1 taxonomy is displayed. Other
+                                                taxonomic
+                                                levels (e.g., Phylum, Class, Order, Family, Genus, or Species) can be
+                                                selected using the Taxonomic Level drop-down menu, and samples can be
+                                                organized using the Sort Samples By option. The interactive
+                                                visualization is
+                                                available in 05_Taxonomy_barplot/index.html</div>
 
-                                        <% if (typeof group_definitions !== 'undefined' && Array.isArray(group_definitions) && group_definitions.length > 0) { %>
-                                            <div class="note-block" style="margin-top: 15px;">
-                                                <strong>Group-wise taxonomic distribution</strong> for all <%= group_definitions.length %> groups &mdash; 
-                                                <%= group_definitions.map((g, idx) => `Group ${idx + 1}: ${g.name} (samples: ${Array.isArray(g.samples) ? g.samples.join(', ') : g.samples})`).join(', ') %> &mdash; is shown in the image below.
-                                            </div>
-                                        <% } %>
-
-                                        <% if (typeof metagenome_phylum_group_chart_src !== 'undefined' && metagenome_phylum_group_chart_src && !isPlaceholder(metagenome_phylum_group_chart_src)) { %>
-                                            <div class="figure <%= (typeof metagenome_phylum_group_html_src !== 'undefined' && metagenome_phylum_group_html_src) ? 'print-only' : '' %>" style="margin-top: 20px;">
-                                                <img src="<%= metagenome_phylum_group_chart_src %>" alt="Comparative group-wise taxonomy at phylum level" />
-                                                <p class="caption">Figure <%= figNum %>: Comparative group-wise taxonomy at phylum level</p>
-                                            </div>
-                                        <% } %>
-
-                                        <% if (typeof metagenome_phylum_group_html_src !== 'undefined' && metagenome_phylum_group_html_src) { %>
-                                            <div class="figure <%= (typeof metagenome_phylum_group_chart_src !== 'undefined' && metagenome_phylum_group_chart_src) ? 'no-print' : '' %>" style="margin-top: 20px;">
-                                                <iframe src="<%= metagenome_phylum_group_html_src %>"
-                                                    style="height: 950px; width: 100%; border: none; overflow: auto;"
-                                                    scrolling="yes" title="Interactive Group Taxonomy Barplot"></iframe>
-                                                <p class="caption">Figure <%= figNum %>: Interactive Group Taxonomy Barplot</p>
-                                            </div>
-                                        <% } %>
-                                        <% if ((typeof metagenome_phylum_group_chart_src !== 'undefined' && metagenome_phylum_group_chart_src && !isPlaceholder(metagenome_phylum_group_chart_src)) || (typeof metagenome_phylum_group_html_src !== 'undefined' && metagenome_phylum_group_html_src)) { figNum++; } %>
-
-                                        <div class="table-wrapper">
-                                            <div class="table-title">Table <%= tableNum++ %>: Taxonomy distribution at Phylum level
-                                            </div>
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <% metagenome_taxonomy_distribution.headers.forEach(h=> { %>
-                                                            <th>
-                                                                <%= h %>
-                                                            </th>
-                                                            <% }) %>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <% metagenome_taxonomy_distribution.rows.forEach(row=> { %>
-                                                        <tr>
-                                                            <% row.forEach((cell, i)=> { %>
-                                                                <td>
-                                                                    <%= !isNaN(cell) && String(cell).trim() !=='' ?
-                                                                        Math.round(Number(cell)) : cell %>
-                                                                </td>
-                                                                <% }) %>
-                                                        </tr>
-                                                        <% }) %>
-                                                </tbody>
-                                            </table>
-                                        </div>
-
-                                        <% if (typeof metagenome_relative_abundance !=='undefined' &&
-                                            metagenome_relative_abundance) { %>
-                                            <div class="table-wrapper">
-                                                <div class="table-title">Table <%= tableNum++ %>: Relative abundance at Phylum level
+                                            <% if (typeof group_definitions !=='undefined' &&
+                                                Array.isArray(group_definitions) && group_definitions.length> 0) { %>
+                                                <div class="note-block" style="margin-top: 15px;">
+                                                    <strong>Group-wise taxonomic distribution</strong> for all <%=
+                                                        group_definitions.length %> groups &mdash;
+                                                        <%= group_definitions.map((g, idx)=> `Group ${idx + 1}:
+                                                            ${g.name} (samples: ${Array.isArray(g.samples) ?
+                                                            g.samples.join(', ') : g.samples})`).join(', ') %> &mdash;
+                                                            is shown in the image below.
                                                 </div>
+                                                <% } %>
+
+                                                    <% if (typeof metagenome_phylum_group_chart_src !=='undefined' &&
+                                                        metagenome_phylum_group_chart_src &&
+                                                        !isPlaceholder(metagenome_phylum_group_chart_src)) { %>
+                                                        <div class="figure <%= (typeof metagenome_phylum_group_html_src !== 'undefined' && metagenome_phylum_group_html_src) ? 'print-only' : '' %>"
+                                                            style="margin-top: 20px;">
+                                                            <img src="<%= metagenome_phylum_group_chart_src %>"
+                                                                alt="Comparative group-wise taxonomy at phylum level" />
+                                                            <p class="caption">Figure <%= figNum %>: Comparative
+                                                                    group-wise taxonomy at phylum level</p>
+                                                        </div>
+                                                        <% } %>
+
+                                                            <% if (typeof metagenome_phylum_group_html_src
+                                                                !=='undefined' && metagenome_phylum_group_html_src) { %>
+                                                                <div class="figure <%= (typeof metagenome_phylum_group_chart_src !== 'undefined' && metagenome_phylum_group_chart_src) ? 'no-print' : '' %>"
+                                                                    style="margin-top: 20px;">
+                                                                    <iframe
+                                                                        src="<%= metagenome_phylum_group_html_src %>"
+                                                                        style="height: 950px; width: 100%; border: none; overflow: auto;"
+                                                                        scrolling="yes"
+                                                                        title="Interactive Group Taxonomy Barplot"></iframe>
+                                                                    <p class="caption">Figure <%= figNum %>: Interactive
+                                                                            Group Taxonomy Barplot</p>
+                                                                </div>
+                                                                <% } %>
+                                                                    <% if ((typeof metagenome_phylum_group_chart_src
+                                                                        !=='undefined' &&
+                                                                        metagenome_phylum_group_chart_src &&
+                                                                        !isPlaceholder(metagenome_phylum_group_chart_src))
+                                                                        || (typeof metagenome_phylum_group_html_src
+                                                                        !=='undefined' &&
+                                                                        metagenome_phylum_group_html_src)) { figNum++; }
+                                                                        %>
+
+                                                                        <div class="table-wrapper">
+                                                                            <div class="table-title">Table <%=
+                                                                                    tableNum++ %>: Taxonomy distribution
+                                                                                    at Phylum level
+                                                                            </div>
+                                                                            <table>
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <%
+                                                                                            metagenome_taxonomy_distribution.headers.forEach(h=>
+                                                                                            { %>
+                                                                                            <th>
+                                                                                                <%= h %>
+                                                                                            </th>
+                                                                                            <% }) %>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <%
+                                                                                        metagenome_taxonomy_distribution.rows.forEach(row=>
+                                                                                        { %>
+                                                                                        <tr>
+                                                                                            <% row.forEach((cell, i)=> {
+                                                                                                %>
+                                                                                                <td>
+                                                                                                    <%= !isNaN(cell) &&
+                                                                                                        String(cell).trim()
+                                                                                                        !=='' ?
+                                                                                                        Math.round(Number(cell))
+                                                                                                        : cell %>
+                                                                                                </td>
+                                                                                                <% }) %>
+                                                                                        </tr>
+                                                                                        <% }) %>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+
+                                                                        <% if (typeof metagenome_relative_abundance
+                                                                            !=='undefined' &&
+                                                                            metagenome_relative_abundance) { %>
+                                                                            <div class="table-wrapper">
+                                                                                <div class="table-title">Table <%=
+                                                                                        tableNum++ %>: Relative
+                                                                                        abundance at Phylum level
+                                                                                </div>
+                                                                                <table>
+                                                                                    <thead>
+                                                                                        <tr>
+                                                                                            <%
+                                                                                                metagenome_relative_abundance.headers.forEach(h=>
+                                                                                                { %>
+                                                                                                <th>
+                                                                                                    <%= h %>
+                                                                                                </th>
+                                                                                                <% }) %>
+                                                                                        </tr>
+                                                                                    </thead>
+                                                                                    <tbody>
+                                                                                        <%
+                                                                                            metagenome_relative_abundance.rows.forEach(row=>
+                                                                                            { %>
+                                                                                            <tr>
+                                                                                                <% row.forEach((cell,
+                                                                                                    i)=> { %>
+                                                                                                    <td>
+                                                                                                        <%= cell %>
+                                                                                                    </td>
+                                                                                                    <% }) %>
+                                                                                            </tr>
+                                                                                            <% }) %>
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
+                                                                            <% } %>
+                    </div>
+                    <% } %>
+            </div>
+
+            <!-- Section 8.3 Feature/OTU heatmap -->
+            <% let mainSec8=3; %>
+                <% if (typeof metagenome_heatmap_src !=='undefined' && metagenome_heatmap_src &&
+                    !isPlaceholder(metagenome_heatmap_src)) { %>
+                    <% let curSec8_heatmap=mainSec8++; %>
+                        <div id="section-8-3" class="section">
+                            <h3>8.<%= curSec8_heatmap %> Feature/OTU heatmap</h3>
+                            <p>Feature-table plugging having heatmap module was used for generation of feature heatmap.
+                                For
+                                this, feature table was first collapsed at genus level. Heatmap representation of a
+                                feature
+                                table with clustering on features and samples axes was done after normalizing the
+                                feature table
+                                by adding a pseudo count of 1 and then taking the log10 of the table. Feature heatmap at
+                                different sequence cutoff is provided in data deliverables entitled
+                                <strong><em>"06_Feature_heatmap"</em></strong>. However, one heatmap of OTUs <%= (typeof
+                                    metagenome_heatmap_cutoff !=='undefined' && metagenome_heatmap_cutoff &&
+                                    /^\d+$/.test(metagenome_heatmap_cutoff)) ? ('having
+                                    minimum ' + metagenome_heatmap_cutoff + ' sequence') : 'without sequence cutoff' %>
+                                    is provided in figure below for visualization purpose:
+                            </p>
+
+                            <div class="figure">
+                                <img src="<%= metagenome_heatmap_src %>" alt="OTU/feature heatmap" />
+                                <p class="caption">Figure <%= figNum++ %>: OTU/feature heatmap</p>
+                            </div>
+                        </div>
+                        <% } %>
+
+                            <!-- Section 8.4 α-Diversity -->
+                            <% if ((typeof metagenome_alpha_plot_src !=='undefined' && metagenome_alpha_plot_src &&
+                                !isPlaceholder(metagenome_alpha_plot_src)) || (typeof metagenome_alpha_diversity
+                                !=='undefined' && metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0)) {
+                                %>
+                                <% let curSec8_alpha=mainSec8++; %>
+                                    <div id="section-8-4" class="section">
+                                        <h3>8.<%= curSec8_alpha %> α-Diversity</h3>
+                                        <p>α-Diversity or within-sample diversity is calculated using a feature table
+                                            which gives
+                                            idea about species richness. Alpha diversity summarizes the diversity of
+                                            organisms in a
+                                            sample with a single number using different metrics in a habitat/sample. The
+                                            below table
+                                            summarizes the α-Diversity, where the columns correspond to alpha diversity
+                                            metrics and
+                                            the rows correspond to samples and their calculated diversity measurements.
+                                            Data
+                                            Deliverables for the same are provided entitled
+                                            <strong><em>"08_Alpha_diversity"</em></strong>.
+                                        </p>
+
+                                        <% if (typeof metagenome_alpha_diversity !=='undefined' &&
+                                            metagenome_alpha_diversity && metagenome_alpha_diversity.length> 0) { %>
+                                            <div class="table-wrapper">
+                                                <div class="table-title">Table <%= tableNum++ %>: Alpha-diversity
+                                                        statistics</div>
                                                 <table>
                                                     <thead>
                                                         <tr>
-                                                            <% metagenome_relative_abundance.headers.forEach(h=> { %>
-                                                                <th>
-                                                                    <%= h %>
-                                                                </th>
-                                                                <% }) %>
+                                                            <th>Sample ID</th>
+                                                            <th>Chao1</th>
+                                                            <th>Shannon</th>
+                                                            <th>Observed Features</th>
+                                                            <th>ACE</th>
+                                                            <th>Simpson Evenness</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <% metagenome_relative_abundance.rows.forEach(row=> { %>
+                                                        <% metagenome_alpha_diversity.forEach(row=> { %>
                                                             <tr>
-                                                                <% row.forEach((cell, i)=> { %>
-                                                                    <td>
-                                                                        <%= cell %>
-                                                                    </td>
-                                                                    <% }) %>
+                                                                <td>
+                                                                    <%= row.sample_id %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= !isNaN(row.chao1) &&
+                                                                        String(row.chao1).includes('.') ?
+                                                                        Number(row.chao1).toFixed(2) : row.chao1 %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= !isNaN(row.shannon) &&
+                                                                        String(row.shannon).includes('.') ?
+                                                                        Number(row.shannon).toFixed(4) : row.shannon %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= row.observed_features %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= !isNaN(row.ace) && String(row.ace).includes('.')
+                                                                        ? Number(row.ace).toFixed(2) : row.ace %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= !isNaN(row.simpson_e) &&
+                                                                        String(row.simpson_e).includes('.') ?
+                                                                        Number(row.simpson_e).toFixed(4) : row.simpson_e
+                                                                        %>
+                                                                </td>
                                                             </tr>
                                                             <% }) %>
                                                     </tbody>
                                                 </table>
                                             </div>
                                             <% } %>
-                    </div>
-                    <% } %>
-            </div>
 
-            <!-- Section 8.3 Feature/OTU heatmap -->
-            <% let mainSec8 = 3; %>
-            <% if (typeof metagenome_heatmap_src !== 'undefined' && metagenome_heatmap_src &&
-                !isPlaceholder(metagenome_heatmap_src)) { %>
-                <% let curSec8_heatmap = mainSec8++; %>
-                <div id="section-8-3" class="section">
-                    <h3>8.<%= curSec8_heatmap %> Feature/OTU heatmap</h3>
-                    <p>Feature-table plugging having heatmap module was used for generation of feature heatmap. For
-                        this, feature table was first collapsed at genus level. Heatmap representation of a feature
-                        table with clustering on features and samples axes was done after normalizing the feature table
-                        by adding a pseudo count of 1 and then taking the log10 of the table. Feature heatmap at
-                        different sequence cutoff is provided in data deliverables entitled
-                        <strong><em>"06_Feature_heatmap"</em></strong>. However, one heatmap of OTUs <%= (typeof metagenome_heatmap_cutoff !== 'undefined' && metagenome_heatmap_cutoff && /^\d+$/.test(metagenome_heatmap_cutoff)) ? ('having minimum ' + metagenome_heatmap_cutoff + ' sequence') : 'without sequence cutoff' %> is provided in figure below for visualization purpose:</p>
+                                                <% if (typeof metagenome_alpha_plot_src !=='undefined' &&
+                                                    metagenome_alpha_plot_src &&
+                                                    !isPlaceholder(metagenome_alpha_plot_src)) { %>
+                                                    <div class="figure">
+                                                        <img src="<%= metagenome_alpha_plot_src %>"
+                                                            alt="Alpha diversity plot" />
+                                                        <p class="caption">Figure <%= figNum++ %>: Alpha diversity plot
+                                                        </p>
+                                                    </div>
+                                                    <% } %>
+                                                        <% if (typeof samples !=='undefined' && samples.length < 3) { %>
+                                                            <div class="note-block" style="margin-top: 10px;">
+                                                                <strong>Note:</strong>
+                                                                Beta diversity analysis could not be performed for the
+                                                                ITS
+                                                                metagenomic data, as it requires a minimum of three
+                                                                samples and only
+                                                                two samples were available.
+                                                            </div>
+                                                            <% } %>
+                                    </div>
+                                    <% } %>
 
-                    <div class="figure">
-                        <img src="<%= metagenome_heatmap_src %>" alt="OTU/feature heatmap" />
-                        <p class="caption">Figure <%= figNum++ %>: OTU/feature heatmap</p>
-                    </div>
-                </div>
-            <% } %>
+                                        <!-- Section 8.5 Rarefaction plot -->
+                                        <% if ((typeof metagenome_rarefaction_src !=='undefined' &&
+                                            metagenome_rarefaction_src && !isPlaceholder(metagenome_rarefaction_src)) ||
+                                            (typeof metagenome_rarefaction_html_src !=='undefined' &&
+                                            metagenome_rarefaction_html_src)) { %>
+                                            <% let curSec8_rarefaction=mainSec8++; %>
+                                                <div id="section-8-5" class="section section-wide">
+                                                    <h3>8.<%= curSec8_rarefaction %> Rarefaction plot</h3>
+                                                    <p>Rarefaction allows the calculation of species richness for a
+                                                        given number of
+                                                        individual samples, based on the construction of so-called
+                                                        rarefaction curves.
+                                                        This curve is a plot of the number of species as a function of
+                                                        the number of
+                                                        samples. On the left, the steep slope indicates that a large
+                                                        fraction of the
+                                                        species diversity remains to be discovered. The vertical axis
+                                                        displays the
+                                                        diversity of the community, while the horizontal axis displays
+                                                        the number of
+                                                        sequences considered in the diversity calculation. HTML file for
+                                                        rarefaction
+                                                        analysis is provided in data deliverables folder entitled
+                                                        <strong>"<em>09_Rarefaction_curve</em>"</strong>. Below provided
+                                                        graph is
+                                                        generated by selecting “Description” in dropdown menu of sample
+                                                        metadata column
+                                                        and “observed_Features” in metric.
+                                                    </p>
 
-            <!-- Section 8.4 α-Diversity -->
-            <% if ((typeof metagenome_alpha_plot_src !== 'undefined' && metagenome_alpha_plot_src &&
-                !isPlaceholder(metagenome_alpha_plot_src)) || (typeof metagenome_alpha_diversity !== 'undefined'
-                && metagenome_alpha_diversity && metagenome_alpha_diversity.length > 0)) { %>
-                <% let curSec8_alpha = mainSec8++; %>
-                <div id="section-8-4" class="section">
-                    <h3>8.<%= curSec8_alpha %> α-Diversity</h3>
-                    <p>α-Diversity or within-sample diversity is calculated using a feature table which gives
-                        idea about species richness. Alpha diversity summarizes the diversity of organisms in a
-                        sample with a single number using different metrics in a habitat/sample. The below table
-                        summarizes the α-Diversity, where the columns correspond to alpha diversity metrics and
-                        the rows correspond to samples and their calculated diversity measurements. Data
-                        Deliverables for the same are provided entitled
-                        <strong><em>"08_Alpha_diversity"</em></strong>.</p>
+                                                    <% if (typeof metagenome_rarefaction_src !=='undefined' &&
+                                                        metagenome_rarefaction_src &&
+                                                        !isPlaceholder(metagenome_rarefaction_src)) { %>
+                                                        <div
+                                                            class="figure <%= (typeof metagenome_rarefaction_html_src !== 'undefined' && metagenome_rarefaction_html_src) ? 'print-only' : '' %>">
+                                                            <img src="<%= metagenome_rarefaction_src %>"
+                                                                alt="Rarefaction plot" />
+                                                            <p class="caption">Figure <%= figNum %>: Rarefaction plot
+                                                            </p>
+                                                        </div>
+                                                        <% } %>
 
-                    <% if (typeof metagenome_alpha_diversity !== 'undefined' && metagenome_alpha_diversity &&
-                        metagenome_alpha_diversity.length > 0) { %>
-                        <div class="table-wrapper">
-                            <div class="table-title">Table <%= tableNum++ %>: Alpha-diversity statistics</div>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Sample ID</th>
-                                        <th>Chao1</th>
-                                        <th>Shannon</th>
-                                        <th>Observed Features</th>
-                                        <th>ACE</th>
-                                        <th>Simpson Evenness</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% metagenome_alpha_diversity.forEach(row => { %>
-                                        <tr>
-                                            <td>
-                                                <%= row.sample_id %>
-                                            </td>
-                                            <td>
-                                                <%= !isNaN(row.chao1) && String(row.chao1).includes('.') ? Number(row.chao1).toFixed(2) : row.chao1 %>
-                                            </td>
-                                            <td>
-                                                <%= !isNaN(row.shannon) && String(row.shannon).includes('.') ? Number(row.shannon).toFixed(4) : row.shannon %>
-                                            </td>
-                                            <td>
-                                                <%= row.observed_features %>
-                                            </td>
-                                            <td>
-                                                <%= !isNaN(row.ace) && String(row.ace).includes('.') ? Number(row.ace).toFixed(2) : row.ace %>
-                                            </td>
-                                            <td>
-                                                <%= !isNaN(row.simpson_e) && String(row.simpson_e).includes('.') ? Number(row.simpson_e).toFixed(4) : row.simpson_e %>
-                                            </td>
-                                        </tr>
-                                    <% }) %>
-                                </tbody>
-                            </table>
-                        </div>
-                    <% } %>
+                                                            <% if (typeof metagenome_rarefaction_html_src !=='undefined'
+                                                                && metagenome_rarefaction_html_src) { %>
+                                                                <div class="figure <%= (typeof metagenome_rarefaction_src !== 'undefined' && metagenome_rarefaction_src) ? 'no-print' : '' %>"
+                                                                    style="margin-top: 20px;">
+                                                                    <iframe src="<%= metagenome_rarefaction_html_src %>"
+                                                                        style="height: 1000px; width: 100%; border: none; overflow: auto;"
+                                                                        scrolling="yes"
+                                                                        title="Interactive Rarefaction Curve"></iframe>
+                                                                    <p class="caption">Figure <%= figNum %>: Interactive
+                                                                            Rarefaction Curve</p>
+                                                                </div>
+                                                                <% } %>
+                                                                    <% if ((typeof metagenome_rarefaction_src
+                                                                        !=='undefined' && metagenome_rarefaction_src &&
+                                                                        !isPlaceholder(metagenome_rarefaction_src)) ||
+                                                                        (typeof metagenome_rarefaction_html_src
+                                                                        !=='undefined' &&
+                                                                        metagenome_rarefaction_html_src)) { figNum++; }
+                                                                        %>
+                                                                        <% if (typeof metagenome_rarefaction_group_src
+                                                                            !=='undefined' &&
+                                                                            metagenome_rarefaction_group_src &&
+                                                                            !isPlaceholder(metagenome_rarefaction_group_src))
+                                                                            { %>
+                                                                            <p style="margin-top: 20px;"><strong>Below
+                                                                                    provided graph is generated by
+                                                                                    selecting &ldquo;Group&rdquo; in
+                                                                                    dropdown menu of sample metadata
+                                                                                    column and
+                                                                                    &ldquo;observed_Features&rdquo; in
+                                                                                    metric.</strong></p>
+                                                                            <div class="figure">
+                                                                                <img src="<%= metagenome_rarefaction_group_src %>"
+                                                                                    alt="Group-wise Rarefaction plot" />
+                                                                                <p class="caption">Figure <%= figNum++
+                                                                                        %>: Group-wise Rarefaction plot
+                                                                                </p>
+                                                                            </div>
+                                                                            <% } %>
+                                                                                <div class="note-block">
+                                                                                    <strong>Note:</strong> The above
+                                                                                    Alpha
+                                                                                    Rarefaction plot is interactive and
+                                                                                    allows visualization of
+                                                                                    rarefaction curves using different
+                                                                                    alpha diversity metrics
+                                                                                    (e.g., Shannon, faith_pd, and
+                                                                                    Observed Features). The displayed
+                                                                                    metric can be changed using the
+                                                                                    Metric drop-down menu, and
+                                                                                    samples can be grouped using the
+                                                                                    Sample Metadata Column option
+                                                                                    (e.g., Description) for comparative
+                                                                                    visualization. The
+                                                                                    interactive plot is available in
+                                                                                    09_Rarefaction_curve/index.html.
+                                                                                </div>
+                                                </div>
+                                                <% } %>
 
-                    <% if (typeof metagenome_alpha_plot_src !== 'undefined' && metagenome_alpha_plot_src
-                        && !isPlaceholder(metagenome_alpha_plot_src)) { %>
-                        <div class="figure">
-                            <img src="<%= metagenome_alpha_plot_src %>" alt="Alpha diversity plot" />
-                            <p class="caption">Figure <%= figNum++ %>: Alpha diversity plot</p>
-                        </div>
-                    <% } %>
-                    <% if (typeof samples !== 'undefined' && samples.length < 3) { %>
-                        <div class="note-block" style="margin-top: 10px;"><strong>Note:</strong>
-                            Beta diversity analysis could not be performed for the ITS
-                            metagenomic data, as it requires a minimum of three samples and only
-                            two samples were available.</div>
-                    <% } %>
-                </div>
-            <% } %>
+                                                    <!-- Section 8.6 Beta Diversity -->
+                                                    <% if ((typeof metagenome_pcoa_src !=='undefined' &&
+                                                        metagenome_pcoa_src && !isPlaceholder(metagenome_pcoa_src)) ||
+                                                        (typeof metagenome_pcoa_html_src !=='undefined' &&
+                                                        metagenome_pcoa_html_src) || (typeof metagenome_beta_matrix
+                                                        !=='undefined' && metagenome_beta_matrix)) { %>
+                                                        <% let curSec8_beta=mainSec8++; %>
+                                                            <div id="section-8-6" class="section section-wide">
+                                                                <h3>8.<%= curSec8_beta %> Beta Diversity</h3>
+                                                                <p>Beta diversity represents the explicit comparison of
+                                                                    microbial
+                                                                    communities based on their composition
+                                                                    Beta-diversity metrics thus
+                                                                    assess the differences between microbial
+                                                                    communities. Beta diversity can
+                                                                    be calculated through different statistical methods.
+                                                                    Results obtained
+                                                                    from all metrics is provided data deliverables
+                                                                    folder
+                                                                    <strong><em>“10_Beta_diversity”</em></strong>.
+                                                                    Dissimilarity matrix and
+                                                                    coordinate results obtained for Bray-Curtis is shown
+                                                                    below:
+                                                                </p>
 
-            <!-- Section 8.5 Rarefaction plot -->
-            <% if ((typeof metagenome_rarefaction_src !== 'undefined' && metagenome_rarefaction_src &&
-                !isPlaceholder(metagenome_rarefaction_src)) || (typeof metagenome_rarefaction_html_src
-                !== 'undefined' && metagenome_rarefaction_html_src)) { %>
-                <% let curSec8_rarefaction = mainSec8++; %>
-                <div id="section-8-5" class="section section-wide">
-                    <h3>8.<%= curSec8_rarefaction %> Rarefaction plot</h3>
-                    <p>Rarefaction allows the calculation of species richness for a given number of
-                        individual samples, based on the construction of so-called rarefaction curves.
-                        This curve is a plot of the number of species as a function of the number of
-                        samples. On the left, the steep slope indicates that a large fraction of the
-                        species diversity remains to be discovered. The vertical axis displays the
-                        diversity of the community, while the horizontal axis displays the number of
-                        sequences considered in the diversity calculation. HTML file for rarefaction
-                        analysis is provided in data deliverables folder entitled
-                        <strong>"<em>09_Rarefaction_curve</em>"</strong>. Below provided graph is
-                        generated by selecting “Description” in dropdown menu of sample metadata column
-                        and “observed_Features” in metric.</p>
+                                                                <% if (typeof metagenome_beta_matrix !=='undefined' &&
+                                                                    metagenome_beta_matrix) { %>
+                                                                    <div class="table-wrapper">
+                                                                        <div class="table-title">Table <%= tableNum++ %>
+                                                                                : Bray Curtis Distance matrix</div>
+                                                                        <table>
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <%
+                                                                                        metagenome_beta_matrix.headers.forEach(h=>
+                                                                                        { %>
+                                                                                        <th>
+                                                                                            <%= h %>
+                                                                                        </th>
+                                                                                        <% }) %>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <%
+                                                                                    metagenome_beta_matrix.rows.forEach(row=>
+                                                                                    { %>
+                                                                                    <tr>
+                                                                                        <% row.forEach(cell=> { %>
+                                                                                            <td>
+                                                                                                <%= cell %>
+                                                                                            </td>
+                                                                                            <% }) %>
+                                                                                    </tr>
+                                                                                    <% }) %>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                    <% } %>
 
-                    <% if (typeof metagenome_rarefaction_src !== 'undefined' &&
-                        metagenome_rarefaction_src && !isPlaceholder(metagenome_rarefaction_src)) { %>
-                        <div class="figure <%= (typeof metagenome_rarefaction_html_src !== 'undefined' && metagenome_rarefaction_html_src) ? 'print-only' : '' %>">
-                            <img src="<%= metagenome_rarefaction_src %>" alt="Rarefaction plot" />
-                            <p class="caption">Figure <%= figNum %>: Rarefaction plot</p>
-                        </div>
-                    <% } %>
+                                                                        <% if (typeof metagenome_pcoa_src !=='undefined'
+                                                                            && metagenome_pcoa_src &&
+                                                                            !isPlaceholder(metagenome_pcoa_src)) { %>
+                                                                            <div
+                                                                                class="figure <%= (typeof metagenome_pcoa_html_src !== 'undefined' && metagenome_pcoa_html_src) ? 'print-only' : '' %>">
+                                                                                <img src="<%= metagenome_pcoa_src %>"
+                                                                                    alt="Principal Coordinates Plot" />
+                                                                                <p class="caption">Figure <%= figNum %>:
+                                                                                        Principal Coordinates plot
+                                                                                        based on Bray-Curtis distance
+                                                                                        (first three principal
+                                                                                        axes)</p>
+                                                                            </div>
+                                                                            <% } %>
 
-                    <% if (typeof metagenome_rarefaction_html_src !== 'undefined' &&
-                        metagenome_rarefaction_html_src) { %>
-                        <div class="figure <%= (typeof metagenome_rarefaction_src !== 'undefined' && metagenome_rarefaction_src) ? 'no-print' : '' %>"
-                            style="margin-top: 20px;">
-                            <iframe src="<%= metagenome_rarefaction_html_src %>"
-                                style="height: 1000px; width: 100%; border: none; overflow: auto;"
-                                scrolling="yes" title="Interactive Rarefaction Curve"></iframe>
-                            <p class="caption">Figure <%= figNum %>: Interactive Rarefaction Curve</p>
-                        </div>
-                    <% } %>
-                    <% if ((typeof metagenome_rarefaction_src !== 'undefined' && metagenome_rarefaction_src && !isPlaceholder(metagenome_rarefaction_src)) || (typeof metagenome_rarefaction_html_src !== 'undefined' && metagenome_rarefaction_html_src)) { figNum++; } %>
-                    <% if (typeof metagenome_rarefaction_group_src !== 'undefined' && metagenome_rarefaction_group_src && !isPlaceholder(metagenome_rarefaction_group_src)) { %>
-                        <p style="margin-top: 20px;"><strong>Below provided graph is generated by selecting &ldquo;Group&rdquo; in dropdown menu of sample metadata column and &ldquo;observed_Features&rdquo; in metric.</strong></p>
-                        <div class="figure">
-                            <img src="<%= metagenome_rarefaction_group_src %>" alt="Group-wise Rarefaction plot" />
-                            <p class="caption">Figure <%= figNum++ %>: Group-wise Rarefaction plot</p>
-                        </div>
-                    <% } %>
-                    <div class="note-block"><strong>Note:</strong> The above Alpha
-                        Rarefaction plot is interactive and allows visualization of
-                        rarefaction curves using different alpha diversity metrics
-                        (e.g., Shannon, faith_pd, and Observed Features). The displayed
-                        metric can be changed using the Metric drop-down menu, and
-                        samples can be grouped using the Sample Metadata Column option
-                        (e.g., Description) for comparative visualization. The
-                        interactive plot is available in
-                        09_Rarefaction_curve/index.html.</div>
-                </div>
-            <% } %>
+                                                                                <% if (typeof metagenome_pcoa_html_src
+                                                                                    !=='undefined' &&
+                                                                                    metagenome_pcoa_html_src) { %>
+                                                                                    <div class="figure no-print"
+                                                                                        style="margin-top: 20px;">
+                                                                                        <iframe
+                                                                                            src="<%= metagenome_pcoa_html_src %>"
+                                                                                            style="height: 900px; width: 100%; border: none; overflow: auto;"
+                                                                                            scrolling="yes"
+                                                                                            title="Interactive Emperor PCoA Plot"></iframe>
+                                                                                        <p class="caption">Figure <%=
+                                                                                                figNum %>: Interactive
+                                                                                                Emperor
+                                                                                                PCoA Plot (Not included
+                                                                                                in printed PDF)</p>
+                                                                                    </div>
+                                                                                    <% } %>
+                                                                                        <% if ((typeof
+                                                                                            metagenome_pcoa_src
+                                                                                            !=='undefined' &&
+                                                                                            metagenome_pcoa_src &&
+                                                                                            !isPlaceholder(metagenome_pcoa_src))
+                                                                                            || (typeof
+                                                                                            metagenome_pcoa_html_src
+                                                                                            !=='undefined' &&
+                                                                                            metagenome_pcoa_html_src)) {
+                                                                                            figNum++; } %>
+                                                                                            <% if (typeof
+                                                                                                metagenome_pcoa_group_src
+                                                                                                !=='undefined' &&
+                                                                                                metagenome_pcoa_group_src
+                                                                                                &&
+                                                                                                !isPlaceholder(metagenome_pcoa_group_src))
+                                                                                                { %>
+                                                                                                <div class="figure"
+                                                                                                    style="margin-top: 20px;">
+                                                                                                    <img src="<%= metagenome_pcoa_group_src %>"
+                                                                                                        alt="Group-wise Principal Coordinates Plot" />
+                                                                                                    <p class="caption">
+                                                                                                        Figure <%=
+                                                                                                            figNum++ %>:
+                                                                                                            Principal
+                                                                                                            Coordinates
+                                                                                                            plot for
+                                                                                                            samples. The
+                                                                                                            first three
+                                                                                                            principal
+                                                                                                            axes are
+                                                                                                            shown.
+                                                                                                            Principal
+                                                                                                            coordinate
+                                                                                                            analysis is
+                                                                                                            based on
+                                                                                                            bray Curtis
+                                                                                                            distance
+                                                                                                            matrix for
+                                                                                                            different
+                                                                                                            Groups</p>
+                                                                                                </div>
+                                                                                                <% } %>
+                                                                                                    <div
+                                                                                                        class="note-block">
+                                                                                                        <strong>Note:</strong>
+                                                                                                        The
+                                                                                                        Emperor plot is
+                                                                                                        interactive.
+                                                                                                        Sample
+                                                                                                        visualization
+                                                                                                        can be changed
+                                                                                                        by selecting the
+                                                                                                        desired option
+                                                                                                        from the
+                                                                                                        "Scatter" menu
+                                                                                                        under the
+                                                                                                        Color tab on the
+                                                                                                        right-hand
+                                                                                                        panel. Results
+                                                                                                        for
+                                                                                                        all 4 matrices,
+                                                                                                        namely,
+                                                                                                        Bray-Curtis,
+                                                                                                        Jaccard,
+                                                                                                        non-weighted,
+                                                                                                        and unweighted
+                                                                                                        index.html, are
+                                                                                                        provided in the
+                                                                                                        data
+                                                                                                        deliverables
+                                                                                                        folder
+                                                                                                        "10_Beta_diversity".
+                                                                                                    </div>
+                                                            </div>
+                                                            <% } %>
 
-            <!-- Section 8.6 Beta Diversity -->
-            <% if ((typeof metagenome_pcoa_src !== 'undefined' && metagenome_pcoa_src &&
-                !isPlaceholder(metagenome_pcoa_src)) || (typeof metagenome_pcoa_html_src
-                !== 'undefined' && metagenome_pcoa_html_src) || (typeof metagenome_beta_matrix
-                !== 'undefined' && metagenome_beta_matrix)) { %>
-                <% let curSec8_beta = mainSec8++; %>
-                <div id="section-8-6" class="section section-wide">
-                    <h3>8.<%= curSec8_beta %> Beta Diversity</h3>
-                    <p>Beta diversity represents the explicit comparison of microbial
-                        communities based on their composition Beta-diversity metrics thus
-                        assess the differences between microbial communities. Beta diversity can
-                        be calculated through different statistical methods. Results obtained
-                        from all metrics is provided data deliverables folder
-                        <strong><em>“10_Beta_diversity”</em></strong>. Dissimilarity matrix and
-                        coordinate results obtained for Bray-Curtis is shown below:</p>
+                                                                <!-- Section 8.7 Krona graph -->
+                                                                <% if ((typeof metagenome_krona_src !=='undefined' &&
+                                                                    metagenome_krona_src &&
+                                                                    !isPlaceholder(metagenome_krona_src)) || (typeof
+                                                                    metagenome_krona_html_src !=='undefined' &&
+                                                                    metagenome_krona_html_src)) { %>
+                                                                    <% let curSec8_krona=mainSec8++; %>
+                                                                        <div id="section-8-7"
+                                                                            class="section section-wide">
+                                                                            <h3>8.<%= curSec8_krona %> Krona graph</h3>
+                                                                            <p>Krona is an interactive visualization
+                                                                                tool for exploring the
+                                                                                composition of metagenomes within a Web
+                                                                                browser. Krona allows
+                                                                                hierarchical metagenome data to be
+                                                                                explored with zooming,
+                                                                                multilayered pie charts. Krona graph was
+                                                                                generated from feature
+                                                                                table and taxonomy assigned by qiime2.
+                                                                                Krona for one of the
+                                                                                sample is given in figure below for
+                                                                                species taxonomy. However,
+                                                                                krona for all samples is provided as a
+                                                                                part of data deliverables
+                                                                                folder
+                                                                                <strong><em>“11_Krona_graph/index.html”</em></strong>.
+                                                                                The taxa level can be changed using
+                                                                                “Max_depth” column for
+                                                                                phylum (max depth: 2) to species (max
+                                                                                depth: 7).
+                                                                            </p>
 
-                    <% if (typeof metagenome_beta_matrix !== 'undefined' &&
-                        metagenome_beta_matrix) { %>
-                        <div class="table-wrapper">
-                            <div class="table-title">Table <%= tableNum++ %>: Bray Curtis Distance matrix</div>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <% metagenome_beta_matrix.headers.forEach(h => { %>
-                                            <th>
-                                                <%= h %>
-                                            </th>
-                                        <% }) %>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% metagenome_beta_matrix.rows.forEach(row => { %>
-                                        <tr>
-                                            <% row.forEach(cell => { %>
-                                                <td>
-                                                    <%= cell %>
-                                                </td>
-                                            <% }) %>
-                                        </tr>
-                                    <% }) %>
-                                </tbody>
-                            </table>
-                        </div>
-                    <% } %>
+                                                                            <% if (typeof metagenome_krona_src
+                                                                                !=='undefined' && metagenome_krona_src
+                                                                                && !isPlaceholder(metagenome_krona_src))
+                                                                                { %>
+                                                                                <div
+                                                                                    class="figure <%= (typeof metagenome_krona_html_src !== 'undefined' && metagenome_krona_html_src) ? 'print-only' : '' %>">
+                                                                                    <img src="<%= metagenome_krona_src %>"
+                                                                                        alt="Krona graph representation" />
+                                                                                    <p class="caption">Figure <%= figNum
+                                                                                            %>: Krona graph</p>
+                                                                                </div>
+                                                                                <% } %>
 
-                    <% if (typeof metagenome_pcoa_src !== 'undefined' &&
-                        metagenome_pcoa_src && !isPlaceholder(metagenome_pcoa_src)) { %>
-                        <div class="figure <%= (typeof metagenome_pcoa_html_src !== 'undefined' && metagenome_pcoa_html_src) ? 'print-only' : '' %>">
-                            <img src="<%= metagenome_pcoa_src %>"
-                                alt="Principal Coordinates Plot" />
-                            <p class="caption">Figure <%= figNum %>: Principal Coordinates plot
-                                based on Bray-Curtis distance (first three principal
-                                axes)</p>
-                        </div>
-                    <% } %>
+                                                                                    <% if (typeof
+                                                                                        metagenome_krona_html_src
+                                                                                        !=='undefined' &&
+                                                                                        metagenome_krona_html_src) { %>
+                                                                                        <div class="figure <%= (typeof metagenome_krona_src !== 'undefined' && metagenome_krona_src) ? 'no-print' : '' %>"
+                                                                                            style="margin-top: 20px;">
+                                                                                            <iframe
+                                                                                                src="<%= metagenome_krona_html_src %>"
+                                                                                                style="height: 1000px; width: 100%; border: none; overflow: auto;"
+                                                                                                scrolling="yes"
+                                                                                                title="Interactive Krona Graph"></iframe>
+                                                                                            <p class="caption">Figure
+                                                                                                <%= figNum %>:
+                                                                                                    Interactive Krona
+                                                                                                    Graph
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <% } %>
+                                                                                            <% if ((typeof
+                                                                                                metagenome_krona_src
+                                                                                                !=='undefined' &&
+                                                                                                metagenome_krona_src &&
+                                                                                                !isPlaceholder(metagenome_krona_src))
+                                                                                                || (typeof
+                                                                                                metagenome_krona_html_src
+                                                                                                !=='undefined' &&
+                                                                                                metagenome_krona_html_src))
+                                                                                                { figNum++; } %>
+                                                                                                <div class="note-block">
+                                                                                                    <strong>Note:</strong>
+                                                                                                    The
+                                                                                                    above Krona plot is
+                                                                                                    interactive and
+                                                                                                    displays the
+                                                                                                    taxonomic
+                                                                                                    composition of the
+                                                                                                    samples. Click on
+                                                                                                    any taxonomic group
+                                                                                                    to explore lower
+                                                                                                    taxonomic
+                                                                                                    levels. Samples can
+                                                                                                    be selected from the
+                                                                                                    panel
+                                                                                                    on the left to view
+                                                                                                    their individual
+                                                                                                    taxonomic
+                                                                                                    profiles. The
+                                                                                                    interactive Krona
+                                                                                                    plot is
+                                                                                                    available in
+                                                                                                    11_Krona_graph/index.html.
+                                                                                                </div>
+                                                                        </div>
+                                                                        <% } %>
 
-                    <% if (typeof metagenome_pcoa_html_src !== 'undefined' &&
-                        metagenome_pcoa_html_src) { %>
-                        <div class="figure no-print" style="margin-top: 20px;">
-                            <iframe src="<%= metagenome_pcoa_html_src %>"
-                                style="height: 900px; width: 100%; border: none; overflow: auto;"
-                                scrolling="yes"
-                                title="Interactive Emperor PCoA Plot"></iframe>
-                            <p class="caption">Figure <%= figNum %>: Interactive Emperor
-                                PCoA Plot (Not included in printed PDF)</p>
-                        </div>
-                    <% } %>
-                    <% if ((typeof metagenome_pcoa_src !== 'undefined' && metagenome_pcoa_src && !isPlaceholder(metagenome_pcoa_src)) || (typeof metagenome_pcoa_html_src !== 'undefined' && metagenome_pcoa_html_src)) { figNum++; } %>
-                    <% if (typeof metagenome_pcoa_group_src !== 'undefined' && metagenome_pcoa_group_src && !isPlaceholder(metagenome_pcoa_group_src)) { %>
-                        <div class="figure" style="margin-top: 20px;">
-                            <img src="<%= metagenome_pcoa_group_src %>"
-                                alt="Group-wise Principal Coordinates Plot" />
-                            <p class="caption">Figure <%= figNum++ %>: Principal Coordinates plot for samples. The first three principal axes are shown. Principal coordinate analysis is based on bray Curtis distance matrix for different Groups</p>
-                        </div>
-                    <% } %>
-                    <div class="note-block"><strong>Note:</strong> The
-                        Emperor plot is interactive. Sample
-                        visualization can be changed by selecting the
-                        desired option from the "Scatter" menu under the
-                        Color tab on the right-hand panel. Results for
-                        all 4 matrices, namely, Bray-Curtis, Jaccard,
-                        non-weighted, and unweighted index.html, are
-                        provided in the data deliverables folder
-                        "10_Beta_diversity".</div>
-                </div>
-            <% } %>
+                                                                            <!-- Section 9 -->
+                                                                            <div id="section-9" class="section">
+                                                                                <h2>9. Data Deliverables <span
+                                                                                        class="header-date">Date: <%=
+                                                                                            report_date %></span></h2>
+                                                                                <div class="table-wrapper">
+                                                                                    <div class="table-title">
+                                                                                        Deliverables Tree Structure
+                                                                                    </div>
+                                                                                    <div class="terminal-window">
+                                                                                        <div class="terminal-header">
+                                                                                            <span
+                                                                                                class="terminal-dot red"></span>
+                                                                                            <span
+                                                                                                class="terminal-dot yellow"></span>
+                                                                                            <span
+                                                                                                class="terminal-dot green"></span>
+                                                                                            <span
+                                                                                                class="terminal-title">
+                                                                                                <%= project_id %> —
+                                                                                                    metagenome
+                                                                                                    deliverables
+                                                                                            </span>
+                                                                                        </div>
+                                                                                        <pre><%= typeof deliverables_tree !== 'undefined' ? deliverables_tree : '' %></pre>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
 
-            <!-- Section 8.7 Krona graph -->
-            <% if ((typeof metagenome_krona_src !== 'undefined' && metagenome_krona_src
-                && !isPlaceholder(metagenome_krona_src)) || (typeof
-                metagenome_krona_html_src !== 'undefined' && metagenome_krona_html_src))
-                { %>
-                <% let curSec8_krona = mainSec8++; %>
-                <div id="section-8-7" class="section section-wide">
-                    <h3>8.<%= curSec8_krona %> Krona graph</h3>
-                    <p>Krona is an interactive visualization tool for exploring the
-                        composition of metagenomes within a Web browser. Krona allows
-                        hierarchical metagenome data to be explored with zooming,
-                        multilayered pie charts. Krona graph was generated from feature
-                        table and taxonomy assigned by qiime2. Krona for one of the
-                        sample is given in figure below for species taxonomy. However,
-                        krona for all samples is provided as a part of data deliverables
-                        folder <strong><em>“11_Krona_graph/index.html”</em></strong>.
-                        The taxa level can be changed using “Max_depth” column for
-                        phylum (max depth: 2) to species (max depth: 7).</p>
-
-                    <% if (typeof metagenome_krona_src !== 'undefined' &&
-                        metagenome_krona_src && !isPlaceholder(metagenome_krona_src)) { %>
-                        <div class="figure <%= (typeof metagenome_krona_html_src !== 'undefined' && metagenome_krona_html_src) ? 'print-only' : '' %>">
-                            <img src="<%= metagenome_krona_src %>"
-                                alt="Krona graph representation" />
-                            <p class="caption">Figure <%= figNum %>: Krona graph</p>
-                        </div>
-                    <% } %>
-
-                    <% if (typeof metagenome_krona_html_src !== 'undefined' &&
-                        metagenome_krona_html_src) { %>
-                        <div class="figure <%= (typeof metagenome_krona_src !== 'undefined' && metagenome_krona_src) ? 'no-print' : '' %>"
-                            style="margin-top: 20px;">
-                            <iframe src="<%= metagenome_krona_html_src %>"
-                                style="height: 1000px; width: 100%; border: none; overflow: auto;"
-                                scrolling="yes"
-                                title="Interactive Krona Graph"></iframe>
-                            <p class="caption">Figure <%= figNum %>: Interactive Krona
-                                Graph</p>
-                        </div>
-                    <% } %>
-                    <% if ((typeof metagenome_krona_src !== 'undefined' && metagenome_krona_src && !isPlaceholder(metagenome_krona_src)) || (typeof metagenome_krona_html_src !== 'undefined' && metagenome_krona_html_src)) { figNum++; } %>
-                    <div class="note-block"><strong>Note:</strong> The
-                        above Krona plot is interactive and displays the
-                        taxonomic composition of the samples. Click on
-                        any taxonomic group to explore lower taxonomic
-                        levels. Samples can be selected from the panel
-                        on the left to view their individual taxonomic
-                        profiles. The interactive Krona plot is
-                        available in 11_Krona_graph/index.html.</div>
-                </div>
-            <% } %>
-
-            <!-- Section 9 -->
-            <div id="section-9" class="section">
-                <h2>9. Data Deliverables <span class="header-date">Date: <%= report_date %></span></h2>
-                <div class="table-wrapper">
-                    <div class="table-title">Deliverables Tree Structure</div>
-                    <div class="terminal-window">
-                        <div class="terminal-header">
-                            <span class="terminal-dot red"></span>
-                            <span class="terminal-dot yellow"></span>
-                            <span class="terminal-dot green"></span>
-                            <span class="terminal-title">
-                                <%= project_id %> — metagenome deliverables
-                            </span>
-                        </div>
-                        <pre><%= typeof deliverables_tree !== 'undefined' ? deliverables_tree : '' %></pre>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 10 -->
-            <div id="section-10" class="section">
-                <h2>10. Reference <span class="header-date">Date: <%= report_date %></span></h2>
-                <p style="text-align: left; font-size: 12px; margin-bottom: 25px;">
-                    Bolyen, Evan, et al. "Reproducible, interactive, scalable
-                    and extensible microbiome data science using QIIME 2."
-                    <em>Nature biotechnology</em> 37.8 (2019): 852-857.
-                </p>
-                <p style="margin-top: 40px; font-weight: bold; text-align: center;">
-                    [END OF REPORT]</p>
-            </div>
+                                                                            <!-- Section 10 -->
+                                                                            <div id="section-10" class="section">
+                                                                                <h2>10. Reference <span
+                                                                                        class="header-date">Date: <%=
+                                                                                            report_date %></span></h2>
+                                                                                <p
+                                                                                    style="text-align: left; font-size: 12px; margin-bottom: 25px;">
+                                                                                    Bolyen, Evan, et al. "Reproducible,
+                                                                                    interactive, scalable
+                                                                                    and extensible microbiome data
+                                                                                    science using QIIME 2."
+                                                                                    <em>Nature biotechnology</em> 37.8
+                                                                                    (2019): 852-857.
+                                                                                </p>
+                                                                                <p
+                                                                                    style="margin-top: 40px; font-weight: bold; text-align: center;">
+                                                                                    [END OF REPORT]</p>
+                                                                            </div>
         </div>
 
         <button id="mobile-toc-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Navigation">☰</button>
@@ -3044,7 +3397,8 @@
                 });
             });
         </script>
-        <script id="wet-lab-data-json" type="application/json"><%- JSON.stringify(typeof raw_wet_lab_data !== 'undefined' ? raw_wet_lab_data : {}) %></script>
+        <script id="wet-lab-data-json"
+            type="application/json"><%- JSON.stringify(typeof raw_wet_lab_data !== 'undefined' ? raw_wet_lab_data : {}) %></script>
     </body>
 
     </html>

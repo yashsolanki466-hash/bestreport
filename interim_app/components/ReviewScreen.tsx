@@ -230,22 +230,20 @@ export default function ReviewScreen({
             <button
               type="button"
               onClick={() => setActiveSection('all')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                activeSection === 'all'
-                  ? 'bg-white text-slate-800 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeSection === 'all'
+                ? 'bg-white text-slate-800 shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
             >
               All Sections
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('lanes')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                activeSection === 'lanes'
-                  ? 'bg-white text-slate-800 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeSection === 'lanes'
+                ? 'bg-white text-slate-800 shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
             >
               <List className="w-3.5 h-3.5 text-blue-600" />
               <span>Lanes ({laneRows.length})</span>
@@ -253,11 +251,10 @@ export default function ReviewScreen({
             <button
               type="button"
               onClick={() => setActiveSection('samples')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                activeSection === 'samples'
-                  ? 'bg-white text-slate-800 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeSection === 'samples'
+                ? 'bg-white text-slate-800 shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
             >
               <Table2 className="w-3.5 h-3.5 text-teal-600" />
               <span>Qubit ({qubitRows.length})</span>
@@ -265,11 +262,10 @@ export default function ReviewScreen({
             <button
               type="button"
               onClick={() => setActiveSection('qc')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                activeSection === 'qc'
-                  ? 'bg-white text-slate-800 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeSection === 'qc'
+                ? 'bg-white text-slate-800 shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
             >
               <ImageIcon className="w-3.5 h-3.5 text-indigo-600" />
               <span>QC Media ({tapestationImages.length + (selectedGelImage ? 1 : 0)})</span>
@@ -328,13 +324,12 @@ export default function ReviewScreen({
                         <tr
                           key={idx}
                           id={`lane-row-${idx}`}
-                          className={`transition-colors ${
-                            isRowHighlighted
-                              ? 'bg-amber-100 ring-2 ring-amber-400'
-                              : isUnmapped
+                          className={`transition-colors ${isRowHighlighted
+                            ? 'bg-amber-100 ring-2 ring-amber-400'
+                            : isUnmapped
                               ? 'bg-amber-50/40 hover:bg-amber-50/80'
                               : 'hover:bg-slate-50/60'
-                          }`}
+                            }`}
                         >
                           <td className="p-2">
                             <input
@@ -358,11 +353,10 @@ export default function ReviewScreen({
                                 updated[idx] = [row[0] || '', e.target.value];
                                 setLaneRows(updated);
                               }}
-                              className={`w-full bg-slate-50 border rounded-lg px-2.5 py-1.5 text-xs focus:bg-white focus:outline-none ${
-                                isUnmapped
-                                  ? 'border-amber-300 text-amber-900 focus:border-amber-500'
-                                  : 'border-slate-200 text-slate-800 focus:border-blue-600'
-                              }`}
+                              className={`w-full bg-slate-50 border rounded-lg px-2.5 py-1.5 text-xs focus:bg-white focus:outline-none ${isUnmapped
+                                ? 'border-amber-300 text-amber-900 focus:border-amber-500'
+                                : 'border-slate-200 text-slate-800 focus:border-blue-600'
+                                }`}
                               placeholder="Enter sample name or select..."
                               list="discovered-samples"
                             />
@@ -444,15 +438,14 @@ export default function ReviewScreen({
                         <tr
                           key={idx}
                           id={`qubit-row-${idx}`}
-                          className={`transition-colors ${
-                            isRowHighlighted
-                              ? 'bg-amber-100 ring-2 ring-amber-400'
-                              : isFail
+                          className={`transition-colors ${isRowHighlighted
+                            ? 'bg-amber-100 ring-2 ring-amber-400'
+                            : isFail
                               ? 'bg-rose-50/50 hover:bg-rose-50'
                               : isMissingConc
-                              ? 'bg-amber-50/40 hover:bg-amber-50'
-                              : 'hover:bg-slate-50/60'
-                          }`}
+                                ? 'bg-amber-50/40 hover:bg-amber-50'
+                                : 'hover:bg-slate-50/60'
+                            }`}
                         >
                           <td className="p-2">
                             <input
@@ -483,9 +476,8 @@ export default function ReviewScreen({
                                 }
                                 setQubitRows(updated);
                               }}
-                              className={`w-full bg-slate-50 border rounded-lg px-2 py-1.5 font-mono text-xs text-slate-800 focus:bg-white focus:outline-none ${
-                                isMissingConc ? 'border-amber-400 bg-amber-50' : 'border-slate-200 focus:border-teal-500'
-                              }`}
+                              className={`w-full bg-slate-50 border rounded-lg px-2 py-1.5 font-mono text-xs text-slate-800 focus:bg-white focus:outline-none ${isMissingConc ? 'border-amber-400 bg-amber-50' : 'border-slate-200 focus:border-teal-500'
+                                }`}
                               placeholder="0.00"
                             />
                           </td>
@@ -529,11 +521,10 @@ export default function ReviewScreen({
                                 updated[idx][4] = e.target.value;
                                 setQubitRows(updated);
                               }}
-                              className={`w-full border rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none ${
-                                isFail
-                                  ? 'bg-rose-50 border-rose-300 text-rose-700'
-                                  : 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                              }`}
+                              className={`w-full border rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none ${isFail
+                                ? 'bg-rose-50 border-rose-300 text-rose-700'
+                                : 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                }`}
                             >
                               <option value="QC PASS">QC PASS</option>
                               <option value="QC FAIL">QC FAIL</option>

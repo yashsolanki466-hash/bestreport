@@ -1,0 +1,1 @@
+module.exports = { ejsPart1, js };

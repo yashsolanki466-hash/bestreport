@@ -1,0 +1,133 @@
+    <main class="dge-main">
+  <% if (typeof dge_figures !== 'undefined' && dge_figures.length > 0) { %>
+    <% dge_figures.forEach(function(fig, idx) { %>
+      <% 
+        const sanitizedComp = String(fig.comparison || 'comparison').replace(/[^a-zA-Z0-9]/g, '_'); 
+        const stat = (typeof diff_expr_stats !== 'undefined' ? diff_expr_stats.find(s => s.comparison === fig.comparison) : null) || {};
+        const tested = stat.total_genes || 0;
+        const up = stat.sig_up || 0;
+        const down = stat.sig_down || 0;
+        const sig = stat.total_sig || 0;
+        const pct = tested > 0 ? ((sig / tested) * 100).toFixed(1) : '0.0';
+      %>
+      <section class="dge-panel <%= idx === 0 ? 'dge-visible' : '' %>" id="dge-panel-<%= sanitizedComp %>" data-comp="<%= sanitizedComp %>">
+        <div class="dge-stats" style="display: flex; align-items: center; padding: 12px 28px; border-bottom: 1px solid var(--line); gap: 24px;">
+    <!-- Selector -->
+    <div style="display: flex; align-items: center; gap: 14px; border-right: 1px solid var(--line); padding-right: 28px;">
+      <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted);">Comparison</label>
+      <div class="dge-select-wrapper">
+        <select class="dge-comp-select" onchange="dgeShowTab(this.value)">
+        <% dge_figures.forEach(function(f2) { 
+             const sC = String(f2.comparison || 'comparison').replace(/[^a-zA-Z0-9]/g, '_'); 
+             const sT = (typeof diff_expr_stats !== 'undefined' ? diff_expr_stats.find(s => s.comparison === f2.comparison) : null) || {};
+        %>
+          <option value="<%= sC %>" <%= f2.comparison === fig.comparison ? 'selected' : '' %>><%= f2.comparison %> (<%= sT.total_sig || 0 %> DEGs)</option>
+        <% }); %>
+      </select>
+        <div class="dge-select-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div style="display: flex; align-items: center; gap: 30px;">
+      
+          <div style="border:none; padding:0;" class="dge-stat">
+            <div style="border:none; padding:0;" class="dge-stat-value"><%= tested.toLocaleString() %></div>
+            <div style="border:none; padding:0;" class="dge-stat-label">Genes tested</div>
+          </div>
+          <div style="border:none; padding:0;" class="dge-stat is-up">
+            <div style="border:none; padding:0;" class="dge-stat-value"><span class="dge-dot" style="background:var(--up)"></span><%= up.toLocaleString() %></div>
+            <div style="border:none; padding:0;" class="dge-stat-label">Upregulated</div>
+          </div>
+          <div style="border:none; padding:0;" class="dge-stat is-down">
+            <div style="border:none; padding:0;" class="dge-stat-value"><span class="dge-dot" style="background:var(--down)"></span><%= down.toLocaleString() %></div>
+            <div style="border:none; padding:0;" class="dge-stat-label">Downregulated</div>
+          </div>
+          <div style="border:none; padding:0;" class="dge-stat">
+            <div style="border:none; padding:0;" class="dge-stat-value"><%= pct %>%</div>
+            <div style="border:none; padding:0;" class="dge-stat-label">Significant of total</div>
+          </div>
+        
+    </div>
+    <!-- Toggle Button -->
+    <div style="margin-left: auto;">
+      <button class="dge-btn" style="padding: 6px 12px;" onclick="this.closest('.dge-panel').querySelector('.dge-explorer-wrapper').classList.toggle('collapsed')" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+        Toggle Gene Table
+      </button>
+    </div>
+  </div>
+  <div class="dge-layout">
+          <div class="dge-plots">
+            <div class="dge-card">
+              <div class="dge-card-head">
+                <div class="dge-card-title">MA Plot</div>
+                <div class="dge-legend">
+                  <span><i style="background:var(--up)"></i>Up</span>
+                  <span><i style="background:var(--down)"></i>Down</span>
+                  <span><i style="background:var(--ns)"></i>NS</span>
+                </div>
+                <button class="dge-btn" onclick="downloadChart('ma-chart-<%= sanitizedComp %>', 'MA_Plot_<%= sanitizedComp %>.png')" type="button">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  HD PNG
+                </button>
+              </div>
+              <div class="dge-card-body">
+                <canvas id="ma-chart-<%= sanitizedComp %>" style="width:100%; height:100%;"></canvas>
+              </div>
+            </div>
+
+            <div class="dge-card">
+              <div class="dge-card-head">
+                <div class="dge-card-title">Volcano Plot</div>
+                <div class="dge-legend">
+                  <span><i style="background:var(--up)"></i>Up</span>
+                  <span><i style="background:var(--down)"></i>Down</span>
+                  <span><i style="background:var(--ns)"></i>NS</span>
+                </div>
+                <button class="dge-btn" onclick="downloadChart('volcano-chart-<%= sanitizedComp %>', 'Volcano_Plot_<%= sanitizedComp %>.png')" type="button">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  HD PNG
+                </button>
+              </div>
+              <div class="dge-card-body">
+                <canvas id="volcano-chart-<%= sanitizedComp %>" style="width:100%; height:100%;"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="dge-explorer-wrapper"><div class="dge-explorer">
+            <div class="dge-explorer-head">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h4 style="margin: 0;">Gene Explorer Table</h4>
+    
+  </div>
+              <div class="dge-search">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M10.8 10.8L14 14M12.5 7.5a5 5 0 11-10 0 5 5 0 0110 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <input type="text" id="shared-search-<%= sanitizedComp %>" placeholder="Search gene symbol..." aria-label="Search gene symbol">
+              </div>
+              <div class="dge-helper">Click rows to highlight across both plots. Selected genes will be labeled in the HD Download.</div>
+              <div class="dge-chips" id="dge-chips-<%= sanitizedComp %>"></div>
+            </div>
+            <div class="dge-table-wrap">
+              <table class="dge-gene-table">
+                <thead>
+                  <tr>
+                    <th>Gene</th>
+                    <th style="text-align:right">log2FC</th>
+                    <th style="text-align:right">-log10(P)</th>
+                  </tr>
+                </thead>
+                <tbody id="shared-tbody-<%= sanitizedComp %>">
+                </tbody>
+              </table>
+            </div>
+            <div class="dge-footer">
+              <span><%= fig.comparison %></span>
+              <span>Showing significant genes</span>
+            </div>
+          </div></div></div></section>
+    <% }); %>
+  <% } %>
+</main>

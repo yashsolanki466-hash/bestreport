@@ -88,5 +88,44 @@ LP3
     expect(merged[2].concentration).toBeNull();
     expect(merged[2].verdict).toBe('FAIL');
   });
+
+  it('parses all 24 headerless Excel rows without dropping the first row', () => {
+    const rows = [
+      'WD1\t195\t50\t9.75\tQC PASS',
+      'WI1\t200\t50\t10\tQC PASS',
+      'WC1\t171\t50\t8.55\tQC PASS',
+      'WIC1\t157\t50\t7.85\tQC PASS',
+      'WD2\t312\t50\t15.6\tQC PASS',
+      'WI2\t142\t50\t7.1\tQC PASS',
+      'WC2\t117\t50\t5.85\tQC PASS',
+      'WIC2\t122\t50\t6.1\tQC PASS',
+      'WD3\t232\t50\t11.6\tQC PASS',
+      'WI3\t195\t50\t9.75\tQC PASS',
+      'WC3\t149\t50\t7.45\tQC PASS',
+      'WIC3\t202\t50\t10.1\tQC PASS',
+      'AD1\t294\t50\t14.7\tQC PASS',
+      'AI1\t89.4\t50\t4.47\tQC PASS',
+      'AC1\t198\t50\t9.9\tQC PASS',
+      'AIC1\t133\t50\t6.65\tQC PASS',
+      'AD2\t264\t50\t13.2\tQC PASS',
+      'AI2\t320\t50\t16\tQC PASS',
+      'AC2\t242\t50\t12.1\tQC PASS',
+      'AIC2\t125\t50\t6.25\tQC PASS',
+      'AD3\t107\t50\t5.35\tQC PASS',
+      'AI3\t218\t50\t10.9\tQC PASS',
+      'AC3\t127\t50\t6.35\tQC PASS',
+      'AIC3\t81.8\t50\t4.09\tQC PASS'
+    ].join('\n');
+
+    const res = parseQubitCsv(rows);
+    expect(res.headerRowIndex).toBe(-1);
+    expect(res.samples.length).toBe(24);
+    expect(res.samples[0].sampleId).toBe('WD1');
+    expect(res.samples[0].concentration).toBe(195);
+    expect(res.samples[0].volume).toBe(50);
+    expect(res.samples[0].verdict).toBe('PASS');
+    expect(res.samples[23].sampleId).toBe('AIC3');
+    expect(res.samples[23].concentration).toBe(81.8);
+  });
 });
 
